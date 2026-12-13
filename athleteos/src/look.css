@@ -3290,3 +3290,23 @@ html.h3 body .h3-tab { background: #0f0e0d !important; z-index: 60 !important; o
 .h3 .ap-h .ap-tabs { width: 100%; max-width: 100%; overflow-x: auto; }
 .h3 .ap-h .ap-id { min-width: 0; } .h3 .ap-h .ap-id b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .h3 .lg-r label { display: grid; gap: 4px; min-width: 0; flex: 1 1 120px; } .h3 .lg-r label input, .h3 .lg-r label select { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* ===== Game Day ===== */
+.h3 .gdy-hero { padding: 18px; border-radius: 20px; margin-bottom: 12px; background: radial-gradient(120% 160% at 100% 0%, rgba(255, 138, 61, .45), transparent 60%), radial-gradient(90% 140% at 0% 100%, rgba(242, 179, 61, .18), transparent 60%), #15100b; border: 1px solid rgba(255, 138, 61, .5); box-shadow: 0 24px 50px -26px rgba(255, 138, 61, .7); }
+.h3 .gdy-hero small { color: #ffb37a; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.h3 .gdy-hero h1 { margin: 4px 0 8px; font: 600 clamp(28px, 7vw, 40px)/1.1 var(--f-num); color: #fff; text-shadow: 0 0 30px rgba(255, 138, 61, .55); }
+.h3 .gdy-hero.none h1 { font-family: Inter, sans-serif; font-size: 22px; text-shadow: none; }
+.h3 .gdy-leave { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; } .h3 .gdy-leave b { font: 600 18px var(--f-num); color: #fff; }
+.h3 .gdy-leave label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); } .h3 .gdy-leave select, .h3 .gdy-leave input { width: auto; }
+.h3 .gdy-two { display: grid; grid-template-columns: 1fr; gap: 12px; } @media (min-width: 900px) { .h3 .gdy-two { grid-template-columns: 1fr 1fr; } } .h3 .gdy-two .card { margin: 0; }
+.h3 .gdy-rec { background: radial-gradient(110% 140% at 100% 0%, color-mix(in srgb, var(--rc) 22%, transparent), transparent 60%), #121110 !important; border-color: color-mix(in srgb, var(--rc) 40%, transparent) !important; }
+.h3 .gdy-w { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6; }
+.h3 .gdy-f { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; } .h3 .gdy-f span { display: grid; padding: 8px 10px; border-radius: 12px; background: rgba(140, 207, 77, .1); border: 1px solid rgba(140, 207, 77, .25); } .h3 .gdy-f b { font: 600 18px var(--f-num); } .h3 .gdy-f small { color: var(--muted); font-size: 11px; }
+.h3 .gdy-k { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--line); } .h3 .gdy-k:first-of-type { border-top: 0; }
+.h3 .gdy-k i { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font: 600 14px var(--f-num); font-style: normal; color: #fff; background: linear-gradient(160deg, #ffa766, #ff8a3d 55%, #c9602a); box-shadow: 0 6px 16px -6px #ff8a3d; }
+.h3 .gdy-k span { display: grid; } .h3 .gdy-k small { color: var(--muted); font-size: 11.5px; } .h3 .gdy-k b { font-weight: 500; font-size: 14px; }
+.h3 .gdy-ban { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px 14px; margin: 0 0 12px; border-radius: 16px; background: radial-gradient(120% 200% at 100% 0%, rgba(255, 138, 61, .45), transparent 60%), #15100b; border: 1px solid rgba(255, 138, 61, .55); box-shadow: 0 14px 34px -18px #ff8a3d; }
+.h3 .gdy-ban span:nth-child(2) { display: grid; flex: 1; min-width: 0; } .h3 .gdy-ban small { color: #ffb37a; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; } .h3 .gdy-ban b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h3 .gdy-ban em { font-style: normal; font: 600 13px var(--f-num); color: #fff; white-space: nowrap; }
+.h3 .gdy-bi { width: 38px; height: 38px; flex: none; border-radius: 11px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #ffa766, #ff8a3d 55%, #c9602a); box-shadow: 0 6px 16px -6px #ff8a3d; }
+.h3 .gdy-hero ~ .gd-card .gd-h { display: none; } .h3 .gdy-hero ~ .gd-card { margin-bottom: 12px; }
