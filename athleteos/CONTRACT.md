@@ -786,3 +786,9 @@ The Training app tab "Games" (page `gamelab`, deep link `#games`) writes to the 
 - hub69.js: interface icons (Home tiles, section tiles, apps, sidebar sections) use one line icon set (H3_I + US_I); emoji typed by the user are untouched.
 - Greeting headlines replaced by the date / "Today".
 - Credit: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+
+## Seven apps (hub70.js)
+- HAPPS is rebuilt as 7 apps covering every page: today, train, fuel, plan, jarvis (Command Center, directors, missions, skills, time, ops, network, insights), money, mind. The old `cmd` app folded into `jarvis` (#cmd still works).
+- The app always follows the page: before each render, if the page is not in the current app, happOn becomes the app that owns it (`ap7Of`). Unknown pages fall back to Today.
+- Home (`home`) is a launcher: 7 colored tiles only. "Apps" (tab bar + header) returns to it; the desktop sidebar ends with an app switcher.
+- Links: #today #train #fuel #plan #jarvis #money #mind (plus the older deep links). All apps share one database.

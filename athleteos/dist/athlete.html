@@ -3678,6 +3678,13 @@ html[data-app="train"] .h3-tab{grid-template-columns:repeat(8,minmax(0,1fr))!imp
 .h3 [class*="-stat"] b, .h3 [class*="-kpi"] b { font-family: var(--f-num); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .h3 .hm-k, .h3 .h5-kick, .h3 .eyebrow { color: var(--muted); font-weight: 500; }
 .h3 .hm-n { font-family: var(--f-num); }
+html[data-app] .h3-tab { grid-template-columns: repeat(var(--tabs, 5), minmax(0, 1fr)) !important; grid-auto-flow: column; }
+html[data-app] .h3-tab button { min-width: 0 !important; }
+html[data-app] .h3-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.h3 .ap7-sw .h3-nv .h3-ic { color: var(--c); }
+.h3 .ap-back { display: inline-flex; align-items: center; gap: 6px; }
+.h3 .ap-back .h3-ic { width: 16px; height: 16px; }
+@media (max-width: 760px) { .h3 .ap7 .hm-t.big { grid-row: span 1; } .h3 .ap7 .hm-grid { grid-auto-rows: 128px; } }
 
 </style>
 <div class="wrap">
@@ -20765,7 +20772,7 @@ function ccCustomize(view) { const D = ccDoc(), P = (pjDoc().list || []).filter(
     <label class="r4-auto"><input type="checkbox" id="cc-cmp"${D.compact ? ' checked' : ''}> <span>Compact layout</span></label>${Object.keys(D.dis).length ? `<button type="button" class="btn sm ghost" data-ccund>Restore ${Object.keys(D.dis).length} dismissed feed items</button>` : ''}</div><button type="button" class="btn primary" id="cc-go" style="width:100%;margin-top:10px">Save</button>`, (el) => {
     if (view === 'doms') setTimeout(() => el.querySelector('#cc-doms')?.scrollIntoView({ block: 'start' }), 50);
     el.addEventListener('click', (e) => { const m = e.target.closest('[data-ccmv]'); if (m) { const [i, dd] = m.dataset.ccmv.split('|').map(Number), O = D.order.filter((k) => CC_SEC[k]), j = i + dd; if (j < 0 || j >= O.length) return; [O[i], O[j]] = [O[j], O[i]]; D.order = O; persist('hub-cc'); closeSheet(); ccCustomize(); } if (e.target.closest('[data-ccund]')) { D.dis = {}; persist('hub-cc'); toast('Restored'); } });
-    el.querySelector('#cc-go').onclick = () => { const q = (a) => [...el.querySelectorAll(`[${a}]`)]; D.hidden = q('data-ccs').filter((c) => !c.checked).map((c) => c.dataset.ccs); D.doms = q('data-ccdm').filter((c) => c.checked).map((c) => c.dataset.ccdm); for (const s of q('data-ccdp')) D.domPri[s.dataset.ccdp] = +s.value; D.kpis = q('data-cck').filter((c) => c.checked).map((c) => c.dataset.cck); D.pins = q('data-ccpin').filter((c) => c.checked).map((c) => c.dataset.ccpin); D.def = el.querySelector('#cc-def').value; D.compact = el.querySelector('#cc-cmp').checked; HAPPS.cmd.home = D.def; persist('hub-cc'); closeSheet(); refresh(); }; }); }
+    el.querySelector('#cc-go').onclick = () => { const q = (a) => [...el.querySelectorAll(`[${a}]`)]; D.hidden = q('data-ccs').filter((c) => !c.checked).map((c) => c.dataset.ccs); D.doms = q('data-ccdm').filter((c) => c.checked).map((c) => c.dataset.ccdm); for (const s of q('data-ccdp')) D.domPri[s.dataset.ccdp] = +s.value; D.kpis = q('data-cck').filter((c) => c.checked).map((c) => c.dataset.cck); D.pins = q('data-ccpin').filter((c) => c.checked).map((c) => c.dataset.ccpin); D.def = el.querySelector('#cc-def').value; D.compact = el.querySelector('#cc-cmp').checked; if (HAPPS.jarvis) HAPPS.jarvis.home = D.def; persist('hub-cc'); closeSheet(); refresh(); }; }); }
 async function ccJarvis(scope) { const R = pxRank(scope), L = R.L.slice(0, 10).map((x) => ({ title: x.title, kind: x.kind, due: x.due, estMin: x.est, score: x.score, factors: x.why.map((w) => `${w[0]} (${w[1] > 0 ? '+' : ''}${w[1]})`) })), ctx = hubSafe(() => cchCtx(), {});
   openSheet(`JARVIS · ${scope === 'day' ? 'today' : 'this week'}`, '<div id="cc-jvo"><p class="mz-mut">Thinking…</p></div>', () => {});
   try { const r = await askAI(`You are JARVIS, chief of staff for a 16-year-old athlete-student. Using the scored priority list (score factors are real data) and context, give the recommended order for ${scope === 'day' ? 'today' : 'this week'} and WHY each comes before the next, in plain language. Mention any trade-off or conflict (games, tests, recovery, Directors). ${R.avail != null ? `Free time: ${R.avail} min.` : ''} Keep it under 170 words. Use a numbered list, then one line on what to skip if time runs out.\nPRIORITIES: ${JSON.stringify(L)}\nCONTEXT: ${JSON.stringify({ time: ctx.time, operations: ctx.operations, gameplan: ctx.gameplan, recovery: ctx.recovery, today: todayIso() }).slice(0, 5000)}`, false);
@@ -21254,6 +21261,49 @@ hubSafe(() => {
   queueMicrotask(() => hubSafe(() => { for (const k of Object.keys(HAPPS)) HAPPS[k].ic = ic(AK[k] || k); }));
   NV_SEC.forEach((s) => { s[2] = s[0] === 'more' ? '⋯' : ic(s[0] === 'jarvis' ? 'directors' : s[0]); });
 });
+
+// ---- hub70.js ----
+// ===== Seven apps, one database =====
+// Every page belongs to exactly one app. Each app has its own link (#today, #train, #fuel, #plan, #jarvis, #money, #mind),
+// its own short menu and tab bar. All apps read and write the same docs, so logging anywhere shows up everywhere.
+const AP7 = [
+  ['today', 'Today', 'Your day · habits · inbox', '#e0b44c', 'today', ['today', 'habits', 'inbox', 'activity'], ['today', 'home', 'activity', 'habits', 'routines', 'inbox', 'ask', 'automations', 'widget', 'apps']],
+  ['train', 'Training', 'Workouts · film · IQ · coach', '#3fd69b', 'workouts', ['workouts', 'gamelab', 'iqhub', 'aicoach', 'body'], ['workouts', 'whistory', 'aicoach', 'iqhub', 'gamelab', 'body', 'game', 'season', 'records', 'life']],
+  ['fuel', 'Fuel', 'Meals · water · game fuel', '#f08a3c', 'fuel', ['fuel', 'fuelweek', 'fuelplan'], ['fuel', 'fuelweek', 'fuelplan']],
+  ['plan', 'Plan', 'Day · calendar · tasks · school', '#5b8def', 'planner', ['planner', 'calendar', 'tasks', 'weekplan'], ['planner', 'calendar', 'tasks', 'weekplan', 'week', 'command', 'goals', 'projects', 'notes', 'decide', 'plan']],
+  ['jarvis', 'JARVIS', 'Command Center · directors · insights', '#9b7bff', 'cc', ['cc', 'directors', 'jbrief', 'mission', 'insights'], ['cc', 'directors', 'jbrief', 'jrecs', 'dxassign', 'meetings', 'decisions', 'jprojects', 'jintel', 'jactivity', 'jdirs', 'create', 'mission', 'mcp', 'skills', 'time', 'ops', 'people', 'know', 'lifeintel', 'insights', 'review', 'graphs', 'report', 'timeline', 'lifeline', 'history', 'ecosystem']],
+  ['money', 'Money', 'Jobs · spending · goals', '#2bb7d9', 'money', ['money', 'moneyinc', 'moneyspend', 'moneygoals'], ['money', 'moneyinc', 'moneyspend', 'moneygoals']],
+  ['mind', 'MIND OS', 'Focus · learn · mindset · reflect', '#e86a92', 'mindos', ['mindos', 'mfocus', 'mlearn', 'mset', 'mref'], ['mindos', 'mlab', 'mfocus', 'mlearn', 'mset', 'mref']],
+];
+const AP7_IC = { today: 'today', train: 'body', fuel: 'fuel', plan: 'planner', jarvis: 'directors', money: 'money', mind: 'life' };
+hubSafe(() => {
+  for (const k of Object.keys(HAPPS)) delete HAPPS[k];
+  for (const [k, name, sub, c, home, tabs, pages] of AP7) HAPPS[k] = { name, sub, c, home, tabs, pages: () => pages, ic: '' };
+  Object.assign(HAPP_LBL, { today: 'Today', habits: 'Habits', inbox: 'Inbox', activity: 'Activity', home: 'Apps', workouts: 'Workouts', gamelab: 'Games', iqhub: 'IQ', aicoach: 'Coach', body: 'Body', planner: 'Day', calendar: 'Calendar', tasks: 'Tasks', weekplan: 'Week', cc: 'Center', directors: 'Directors', jbrief: 'Brief', mission: 'Missions', insights: 'Insights', mindos: 'Home', mfocus: 'Focus', mlearn: 'Learn', mset: 'Mindset', mref: 'Reflect' });
+  if (happOn && !HAPPS[happOn]) happOn = null;
+  const h = (window.__startHash || '').replace('#', '').toLowerCase(); if (h === 'cmd') { happOn = 'jarvis'; state.sub.hub = 'cc'; } if (h === 'today') { happOn = 'today'; state.sub.hub = 'today'; }
+  if (h === 'plan') { happOn = 'plan'; state.sub.hub = 'planner'; }
+});
+hubSafe(() => { for (const [k] of AP7) HAPPS[k].ic = h3Ico(AP7_IC[k]); });
+const ap7Of = (p) => (AP7.find((a) => a[6].includes(p)) || AP7[0])[0];
+// the app always matches the page you're on
+{ const _r = render; render = function () { hubSafe(() => { if (window.APP_MODE !== 'hub' || state.view !== 'hub') return; const p = state.sub.hub || 'home';
+  if (!happOn || !HAPPS[happOn] || !HAPPS[happOn].pages().includes(p)) happOn = ap7Of(p); }); _r();
+  hubSafe(() => { if (window.APP_MODE !== 'hub' || state.view !== 'hub' || !happOn) return; const A = HAPPS[happOn];
+    if (h3Active() === 'home') { const vb = document.querySelector('#view-hub #vbody'); vb?.querySelector(':scope > .ap-h')?.remove(); vb?.querySelector('.hf-sw')?.remove(); }
+    const back = document.querySelector('.ap-h .ap-back'); if (back) back.innerHTML = `${h3Ico('apps')}<span>Apps</span>`;
+    const tab = document.querySelector('.h3-tab'); if (tab) { tab.style.setProperty('--tabs', A.tabs.length + 1); const x = tab.querySelector('[data-app-exit] span'); if (x) x.textContent = 'Apps'; const xi = tab.querySelector('[data-app-exit]'); if (xi) xi.innerHTML = `${h3Ico('apps')}<span>Apps</span>`; }
+    const side = document.querySelector('.h3-side nav'); const last = side?.querySelector('.h3-grp:last-child'); if (last && !last.classList.contains('ap-grp'))
+      last.outerHTML = `<div class="h3-grp open ap7-sw"><small>Apps</small>${AP7.map(([k, n, , c]) => `<button type="button" class="h3-nv${k === happOn ? ' on' : ''}" style="--c:${c}" data-app-open="${k}">${HAPPS[k].ic}<span>${esc(n)}</span></button>`).join('')}</div>`;
+  }); }; }
+// Home is now just the launcher: seven apps, nothing else
+const AP7_INFO = { today: () => hubSafe(() => HM_T.find((t) => t[0] === 'today')?.[5](), ''), train: () => hubSafe(() => nvInfo('game'), ''), fuel: () => hubSafe(() => { const t = todayIso(), T = totalsOf(t), G = targets(t); return `Protein ${Math.round(T.protein || 0)} / ${G.protein} g · water ${dayDoc(t)?.water || 0} oz`; }, ''),
+  plan: () => hubSafe(() => nvInfo('planner'), ''), jarvis: () => hubSafe(() => nvInfo('directors'), ''), money: () => hubSafe(() => nvInfo('money'), ''), mind: () => '' };
+HUB.home = (el) => { const t = todayIso(); el.innerHTML = `<section class="hm ap7"><div class="hm-h"><div><span class="hm-k">The Hub</span><h1>${esc(fmtDL(t))}</h1></div><button type="button" class="btn sm ghost" data-hm="all">All pages</button></div>
+  <div class="hm-grid">${AP7.map(([k, n, sub, c], i) => `<button type="button" class="hm-t${i === 0 ? ' big' : i === 1 ? ' wide' : ''}" style="--c:${c}" data-app-open="${k}"><span class="hm-n">· ${String(i + 1).padStart(2, '0')}</span><span class="hm-e">${HAPPS[k].ic}</span><span class="hm-b"><b>${esc(n)}</b><small>${esc(String(AP7_INFO[k]?.() || sub))}</small></span><i class="hm-a">→</i></button>`).join('')}</div>
+  <p class="tiny muted ap-links">Each app has its own link to bookmark or add to your home screen: ${AP7.map(([k]) => `<code>…#${k}</code>`).join(' · ')}. They all share the same data.</p></section>`; };
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1).toLowerCase(); if (!HAPPS[h] && h !== 'cmd') return; hubSafe(() => happOpen(h === 'cmd' ? 'jarvis' : h)); });
+hubSafe(() => { const d = ccDoc()?.def; if (d && HAPPS.jarvis.pages().includes(d)) HAPPS.jarvis.home = d; });
 
 // ---- main.js ----
 // ===================== boot =====================

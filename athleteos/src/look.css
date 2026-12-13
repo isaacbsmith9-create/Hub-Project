@@ -3055,3 +3055,10 @@ html[data-app="train"] .h3-tab{grid-template-columns:repeat(8,minmax(0,1fr))!imp
 .h3 [class*="-stat"] b, .h3 [class*="-kpi"] b { font-family: var(--f-num); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .h3 .hm-k, .h3 .h5-kick, .h3 .eyebrow { color: var(--muted); font-weight: 500; }
 .h3 .hm-n { font-family: var(--f-num); }
+html[data-app] .h3-tab { grid-template-columns: repeat(var(--tabs, 5), minmax(0, 1fr)) !important; grid-auto-flow: column; }
+html[data-app] .h3-tab button { min-width: 0 !important; }
+html[data-app] .h3-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.h3 .ap7-sw .h3-nv .h3-ic { color: var(--c); }
+.h3 .ap-back { display: inline-flex; align-items: center; gap: 6px; }
+.h3 .ap-back .h3-ic { width: 16px; height: 16px; }
+@media (max-width: 760px) { .h3 .ap7 .hm-t.big { grid-row: span 1; } .h3 .ap7 .hm-grid { grid-auto-rows: 128px; } }
