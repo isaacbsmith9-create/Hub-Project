@@ -138,3 +138,7 @@ HUB.college = (el) => { const C = clDoc(), n = CL_STEPS.flatMap(([, L]) => L).le
 document.addEventListener('change', (e) => { const c = e.target.closest('[data-clk]'); if (!c) return; clDoc().done[c.dataset.clk] = c.checked; persist('hub-college'); refresh(); });
 document.addEventListener('click', (e) => { const r = e.target.closest('[data-clrm]'); if (!r) return; clDoc().schools.splice(+r.dataset.clrm, 1); persist('hub-college'); refresh(); });
 hubSafe(() => { const S = HubApps.get('student'); S.pages.push('college'); S.tabs.push('college'); S.owns.push('hub-college'); Object.assign(HAPP_LBL, { college: 'College', frstudent: 'Classes & grades' }); hubSyncApps(); });
+
+// ---------- brighter identity colors (user prefers the bright, glowing look) ----------
+hubSafe(() => { const C = { home: '#f2b33d', applib: '#9aa8c7', jarvis: '#6c7cff', directors: '#e86a92', settings: '#9aa8c7', life: '#f2b33d', macro: '#8ccf4d', athlete: '#3fd69b', recovery: '#4da3ff', student: '#8b7bff', iq: '#b06cf0', btc: '#ff8a3d', projects: '#ff6b5e', intel: '#f5c84c', money: '#22c55e', mind: '#2bd4c4' };
+  for (const a of HubApps.all()) if (C[a.id]) a.color = C[a.id]; hubSyncApps(); });

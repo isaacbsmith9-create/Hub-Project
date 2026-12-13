@@ -3836,6 +3836,47 @@ html.h3 body .h3-tab button.on .h3-ic { color: var(--apc, var(--accent)) !import
 .h3 .fl-h.error b { color: #e5484d; } .h3 .fl-h.awaiting b { color: var(--accent); }
 .h3 .xc-r { padding: 10px 0; border-top: 1px solid var(--line); } .h3 .xc-r:first-child { border-top: 0; } .h3 .xc-r p { margin: 4px 0 0; }
 
+/* ===== Bright mode: glow, color washes and depth (brings back the look you liked) ===== */
+html.h3 body { background: radial-gradient(1100px 520px at 18% -180px, color-mix(in srgb, var(--apc, #f2b33d) 22%, transparent), transparent 70%), radial-gradient(900px 480px at 100% -120px, color-mix(in srgb, var(--apc, #f2b33d) 10%, transparent), transparent 70%), #0b0a09 !important; background-attachment: fixed !important; }
+/* app icons: glossy gradient squircles with a color glow */
+.h3 .aph-i { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 92%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 70%, #000) 100%) !important; color: #fff !important; border: 1px solid color-mix(in srgb, var(--c) 60%, #fff 10%) !important;
+  box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--c) 75%, transparent), inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -3px 6px rgba(0, 0, 0, .18) !important; }
+.h3 .aph-i .h3-ic { stroke-width: 2.1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+@media (hover: hover) { .h3 .aph-a:hover .aph-i { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 36px -8px color-mix(in srgb, var(--c) 90%, transparent), inset 0 1px 0 rgba(255, 255, 255, .4) !important; } }
+.h3 .aph-l { font-weight: 500; }
+/* home cards: dark glass with a soft wash */
+.h3 .hc { background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--apc, #f2b33d) 9%, transparent), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01)), #121110 !important; border: 1px solid rgba(255, 255, 255, .07) !important; box-shadow: 0 20px 40px -28px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .04); }
+.h3 .hc-m { background: radial-gradient(110% 130% at 85% 15%, color-mix(in srgb, var(--c) 38%, transparent), transparent 65%), #121110 !important; border-color: color-mix(in srgb, var(--c) 35%, transparent) !important; box-shadow: 0 10px 26px -16px var(--c); }
+.h3 .hc-m b { color: #fff; text-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent); }
+/* 3 things: gold glow */
+.h3 .thr { background: radial-gradient(90% 150% at 90% 10%, rgba(242, 179, 61, .30), transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, .04), transparent), #14110b !important; border-color: rgba(242, 179, 61, .45) !important; box-shadow: 0 18px 40px -22px rgba(242, 179, 61, .55); }
+/* app header: color wash + glowing icon */
+.h3 .ap-h { background: radial-gradient(120% 220% at 0% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 60%), #121110 !important; border-color: color-mix(in srgb, var(--c) 40%, transparent) !important; box-shadow: 0 18px 40px -26px var(--c) !important; }
+.h3 .ap-h .ap-ic { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 90%, #fff), var(--c) 50%, color-mix(in srgb, var(--c) 70%, #000)) !important; color: #fff !important; border: 0 !important; box-shadow: 0 8px 22px -6px var(--c) !important; }
+.h3 .ap-tabs button.on { background: color-mix(in srgb, var(--c) 28%, transparent) !important; color: #fff !important; border-color: color-mix(in srgb, var(--c) 60%, transparent) !important; box-shadow: 0 0 18px -4px var(--c); }
+/* scoreboards and library cards */
+.h3 .xsb-k > div { background: radial-gradient(100% 140% at 85% 10%, color-mix(in srgb, var(--apc, #f2b33d) 34%, transparent), transparent 65%), #121110 !important; border-color: color-mix(in srgb, var(--apc, #f2b33d) 30%, transparent) !important; box-shadow: 0 14px 30px -20px var(--apc, #f2b33d); }
+.h3 .xsb-k b { color: #fff; text-shadow: 0 0 22px color-mix(in srgb, var(--apc, #f2b33d) 55%, transparent); }
+.h3 .xsb-bar i, .h3 .xsb-r i { box-shadow: 0 0 12px var(--apc, #f2b33d); }
+.h3 .al-c { background: radial-gradient(110% 120% at 100% 0%, color-mix(in srgb, var(--c) 22%, transparent), transparent 60%), #121110 !important; border-color: color-mix(in srgb, var(--c) 30%, transparent) !important; }
+.h3 .al-i, .h3 .ev-r i, .h3 .ap-rl i { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 90%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 72%, #000)) !important; color: #fff !important; box-shadow: 0 6px 16px -6px var(--c); }
+/* computer rail: active app glows */
+.h3 .ap-rl.on { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 26%, transparent), transparent) !important; box-shadow: inset 2px 0 0 var(--c); }
+.h3 .h3-side { background: radial-gradient(400px 300px at 0% 0%, color-mix(in srgb, var(--apc, #f2b33d) 12%, transparent), transparent 70%), #0d0c0b !important; }
+/* phone nav: glowing active pill */
+html.h3 body .h3-tab { background: rgba(18, 17, 16, .82) !important; border-color: rgba(255, 255, 255, .09) !important; box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .03) inset; }
+html.h3 body .h3-tab button.on { background: radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--apc, #f2b33d) 45%, transparent), color-mix(in srgb, var(--apc, #f2b33d) 14%, transparent)) !important; box-shadow: 0 0 22px -6px var(--apc, #f2b33d) !important; }
+html.h3 body .h3-tab button.on .h3-ic { color: #fff !important; filter: drop-shadow(0 0 6px var(--apc, #f2b33d)); }
+/* date heading picks up the app glow */
+.h3 .aph-h h1 { text-shadow: 0 0 40px color-mix(in srgb, var(--apc, #f2b33d) 35%, transparent); }
+#ap-ctx { background: radial-gradient(300px 260px at 100% 0%, color-mix(in srgb, var(--apc, #f2b33d) 12%, transparent), transparent 70%), #0d0c0b !important; }
+html.h3 body .h3-tab { background: rgba(14, 13, 12, .96) !important; -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+.h3 .hc.hc-today { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.h3 .thr { width: 100%; box-sizing: border-box; display: block; }
+.h3 .thr-h { display: flex !important; width: 100%; }
+.h3 .thr > p { margin: 4px 0 0; }
+html.h3 body .h3-tab { background: #0f0e0d !important; z-index: 60 !important; opacity: 1 !important; }
+
 </style>
 <div class="wrap">
   <header class="topbar">
@@ -21984,6 +22025,10 @@ HUB.college = (el) => { const C = clDoc(), n = CL_STEPS.flatMap(([, L]) => L).le
 document.addEventListener('change', (e) => { const c = e.target.closest('[data-clk]'); if (!c) return; clDoc().done[c.dataset.clk] = c.checked; persist('hub-college'); refresh(); });
 document.addEventListener('click', (e) => { const r = e.target.closest('[data-clrm]'); if (!r) return; clDoc().schools.splice(+r.dataset.clrm, 1); persist('hub-college'); refresh(); });
 hubSafe(() => { const S = HubApps.get('student'); S.pages.push('college'); S.tabs.push('college'); S.owns.push('hub-college'); Object.assign(HAPP_LBL, { college: 'College', frstudent: 'Classes & grades' }); hubSyncApps(); });
+
+// ---------- brighter identity colors (user prefers the bright, glowing look) ----------
+hubSafe(() => { const C = { home: '#f2b33d', applib: '#9aa8c7', jarvis: '#6c7cff', directors: '#e86a92', settings: '#9aa8c7', life: '#f2b33d', macro: '#8ccf4d', athlete: '#3fd69b', recovery: '#4da3ff', student: '#8b7bff', iq: '#b06cf0', btc: '#ff8a3d', projects: '#ff6b5e', intel: '#f5c84c', money: '#22c55e', mind: '#2bd4c4' };
+  for (const a of HubApps.all()) if (C[a.id]) a.color = C[a.id]; hubSyncApps(); });
 
 // ---- main.js ----
 // ===================== boot =====================
