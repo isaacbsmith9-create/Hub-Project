@@ -3253,3 +3253,40 @@ html.h3 body .h3-tab { background: rgba(14, 13, 12, .96) !important; -webkit-bac
 .h3 .thr-h { display: flex !important; width: 100%; }
 .h3 .thr > p { margin: 4px 0 0; }
 html.h3 body .h3-tab { background: #0f0e0d !important; z-index: 60 !important; opacity: 1 !important; }
+
+/* ===== Recovery rings ===== */
+.h3 .rg-trio { display: flex; justify-content: space-around; gap: 6px; flex-wrap: wrap; margin: 4px 0 14px; }
+.h3 .rg-b { all: unset; cursor: pointer; display: grid; justify-items: center; -webkit-tap-highlight-color: transparent; }
+.h3 .rg { position: relative; display: grid; justify-items: center; }
+.h3 .rg svg { display: block; overflow: visible; }
+.h3 .rg-bg { fill: none; stroke: rgba(255, 255, 255, .07); stroke-width: 10; }
+.h3 .rg-fg { fill: none; stroke: var(--rc); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 7px var(--rc)); transition: stroke-dasharray .6s ease; }
+.h3 .rg-t { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.h3 .rg-t b { font: 600 30px/1 var(--f-num); color: #fff; text-shadow: 0 0 18px color-mix(in srgb, var(--rc) 55%, transparent); }
+.h3 .rg-t b i { font-style: normal; font-size: .5em; margin-left: 1px; }
+.h3 .rg-t small { margin-top: 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.h3 .rg-s { margin-top: 6px; font-size: 11.5px; color: var(--muted); text-align: center; max-width: 130px; }
+.h3 .rg-one { display: grid; justify-items: center; margin: 4px 0 14px; } .h3 .rg-one .rg-t b { font-size: 40px; }
+.h3 .hc-rings { margin: 0 0 12px; padding: 12px 6px 6px; border-radius: 18px; background: radial-gradient(80% 120% at 50% 0%, rgba(77, 163, 255, .14), transparent 70%), #121110; border: 1px solid rgba(255, 255, 255, .07); }
+.h3 .hc-rings .rg-t b { font-size: 24px; }
+.h3 .rg-why h3 { font-size: 15px; }
+.h3 .md-r { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.h3 .md-r:first-of-type { border-top: 0; } .h3 .md-r small { grid-column: 2; color: var(--muted); font-size: 12px; }
+.h3 .md-b { grid-row: span 2; display: inline-flex; align-items: center; gap: 5px; min-width: 70px; padding: 7px 10px; border-radius: 10px; font: 600 14px var(--f-num); color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 85%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000)); box-shadow: 0 6px 16px -6px var(--c); }
+.h3 .md-b .h3-ic { width: 14px; height: 14px; }
+.h3 .sp-r { display: grid; grid-template-columns: 120px 1fr 46px; gap: 4px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.h3 .sp-r:first-child { border-top: 0; } .h3 .sp-r i { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--c) var(--w), rgba(255, 255, 255, .07) 0); box-shadow: 0 0 10px -2px var(--c); }
+.h3 .sp-r b { font: 600 14px var(--f-num); text-align: right; } .h3 .sp-r small { grid-column: 1 / -1; color: var(--muted); font-size: 11.5px; }
+.h3 .rg-ch .rg-v { font: 600 9.5px var(--f-num); fill: #fff; }
+.h3 .jq-r { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.h3 .jq-b { display: flex; gap: 6px; flex: none; } .h3 .jq-b button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; }
+.h3 .jq-b button.on.yes { background: color-mix(in srgb, #3fd69b 30%, transparent); border-color: #3fd69b; color: #fff; } .h3 .jq-b button.on.no { background: color-mix(in srgb, #ff5e5e 25%, transparent); border-color: #ff5e5e; color: #fff; }
+.h3 .jq-i { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--line); } .h3 .jq-i small { grid-column: 1 / -1; color: var(--muted); font-size: 11.5px; } .h3 .jq-i span { font: 600 13px var(--f-num); }
+.h3 .rt-seg { margin-bottom: 12px; }
+@media (max-width: 400px) { .h3 .rg-trio .rg { transform: scale(.88); } }
+.h3 #view-hub .view, .h3 #view-hub #vbody { min-width: 0; max-width: 100%; }
+.h3 .ap-h { max-width: 100%; box-sizing: border-box; min-width: 0; overflow: hidden; }
+.h3 .ap-h > * { min-width: 0; }
+.h3 .ap-h .ap-tabs { width: 100%; max-width: 100%; overflow-x: auto; }
+.h3 .ap-h .ap-id { min-width: 0; } .h3 .ap-h .ap-id b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h3 .lg-r label { display: grid; gap: 4px; min-width: 0; flex: 1 1 120px; } .h3 .lg-r label input, .h3 .lg-r label select { width: 100%; min-width: 0; box-sizing: border-box; }
