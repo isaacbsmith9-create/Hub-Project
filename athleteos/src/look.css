@@ -3038,14 +3038,16 @@ html[data-app="train"] .h3-tab{grid-template-columns:repeat(8,minmax(0,1fr))!imp
 .h3 :is(.h3-side, .h3-top, .h3-tab) { background: #12110f !important; backdrop-filter: none !important; }
 /* per-page color coding becomes neutral; gold stays for what matters */
 /* Color coding: every section keeps its own bright color, flat (no glow, no gradient). Gold stays for actions. */
-.h3 .hm-t { background: color-mix(in srgb, var(--c) 13%, #181715) !important; border-color: color-mix(in srgb, var(--c) 38%, transparent) !important; }
-.h3 .hm-t.big { background: color-mix(in srgb, var(--c) 22%, #181715) !important; }
-.h3 .hm-t:hover { border-color: var(--c) !important; }
+/* Tiles: near-black card with a soft wash of the section color (your reference look) */
+.h3 .hm-t { background: radial-gradient(85% 130% at 68% 38%, color-mix(in srgb, var(--c) 30%, transparent), transparent 72%), #0e0e0d !important; border: 1px solid rgba(255, 255, 255, .06) !important; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .8) !important; }
+.h3 .hm-t.big { background: radial-gradient(75% 110% at 62% 45%, color-mix(in srgb, var(--c) 34%, transparent), transparent 75%), #0e0e0d !important; }
+.h3 .hm-t:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent) !important; }
+.h3 .hm-e { background: transparent; padding: 0; }
+.h3 .ap-card { background: radial-gradient(90% 140% at 80% 30%, color-mix(in srgb, var(--c) 24%, transparent), transparent 72%), #0e0e0d !important; border-color: rgba(255, 255, 255, .06) !important; }
 .h3 .hm-e { color: var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); border-radius: 12px; padding: 7px; line-height: 0; filter: none; }
 .h3 .hm-a { color: var(--c); }
 .h3 .hm-n { color: color-mix(in srgb, var(--c) 70%, #8a847a); }
 .h3 .ap-ic { color: var(--c); }
-.h3 .ap-card { background: color-mix(in srgb, var(--c) 10%, #181715); }
 .h3 :is(.hm-e, .ap-ic) .h3-ic { width: 22px; height: 22px; }
 .h3 .h3-nv.on, .h3 .h3-tab .on { color: var(--accent) !important; }
 /* scoreboard figures: key numbers in one mono numeral face */
