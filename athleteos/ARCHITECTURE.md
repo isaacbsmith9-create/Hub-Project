@@ -47,3 +47,11 @@ Docs are saved whole (last write wins), so the shell flushes before opening a fr
 - **Recovery Lens:** Athlete OS training load and acute:chronic ratio next to recovery.
 - **Student Lens:** College planning (`college`, doc hub-college): school list plus sophomore, junior and senior checklists.
 - **Not done:** per-app code splitting (speed), phone notifications (Claude scheduled task), Director permission editing in the UI (categories are edited in Director HQ).
+
+## Speed pass
+Measured at 4× CPU throttle, which approximates a phone. Startup went from 1.49 s to 1.14 s, and opening Today went from 509 ms to ~350 ms.
+- The shell's sub-tab scroll ran synchronously after each page build and forced a full layout before ~34 render steps ran. Moved to requestAnimationFrame.
+- The old section bar (`nvMount`) was built and then deleted by the new shell on every page change. Now skipped.
+- Chart widths stay cached until the window is resized; they used to be cleared every tick.
+- The right context panel uses matchMedia instead of reading innerWidth during render.
+- Still left: ~600 ms is parsing 2.7 MB of JS. The next step is loading app page code on demand. Minifying was measured at only −16% and wasn't worth the risk.

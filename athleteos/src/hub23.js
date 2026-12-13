@@ -45,6 +45,8 @@ function nvBar() {
     ${S && S[3].length > 1 && !P ? `<nav class="nv-sub" aria-label="${esc(S[1])} pages">${S[3].map((p) => `<button type="button" class="${a === p ? 'on' : ''}" data-h3go="${p}">${esc(nvLbl(p))}</button>`).join('')}</nav>` : ''}</div>`;
 }
 function nvMount() {
+  // The Hub 2.0 shell has its own app header + rail; the old section bar would be built and then removed, so skip it.
+  if (typeof happOn !== 'undefined' && happOn && window.APP_MODE === 'hub') return;
   if (window.APP_MODE !== 'hub' || state.view !== 'hub') return; const vb = document.querySelector('#view-hub #vbody'); if (!vb) return;
   vb.querySelector(':scope > .nv')?.remove(); vb.insertAdjacentHTML('afterbegin', nvBar());
   vb.querySelectorAll('.h5-crumb').forEach((x) => x.remove()); const act = h3Active(); document.querySelectorAll('.h3-side .h3-nv.in, .h3-side .h3-nv.on').forEach((x) => { if (x.dataset.h3go !== act) x.classList.remove('on', 'in'); });

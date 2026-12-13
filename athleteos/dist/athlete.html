@@ -4492,7 +4492,9 @@ function smoothPath(P) {
   return d;
 }
 // width reads force a layout; charts in one render share a measured width per container class for the current tick
-const _wOf = new Map(); const widthOf = (el) => { const k = (el.id || el.className || '') + '|' + (el.parentElement?.className || ''); if (_wOf.has(k)) return _wOf.get(k); const w = Math.max(260, Math.round(el.clientWidth || el.parentElement?.clientWidth || 320)); if (!_wOf.size) setTimeout(() => _wOf.clear(), 0); _wOf.set(k, w); return w; };
+const _wOf = new Map(); const widthOf = (el) => { const k = (el.id || el.className || '') + '|' + (el.parentElement?.className || ''); if (_wOf.has(k)) return _wOf.get(k); const w = Math.max(260, Math.round(el.clientWidth || el.parentElement?.clientWidth || 320)); _wOf.set(k, w); return w; };
+// keep measured widths until the window size changes (each measure forces a full layout; charts scale with their viewBox anyway)
+addEventListener('resize', () => _wOf.clear());
 function emptyState(title, text, icon = 'chart', action = '') {
   const ic = ICONS[icon] || ICONS.chart;
   return `<div class="empty"><div class="ico">${ic}</div><b>${esc(title)}</b><p>${esc(text)}</p>${action}</div>`;
@@ -4819,7 +4821,7 @@ function render() {
   try { RENDER[state.view]($('#vbody', el), subOf(state.view)); } catch (err) { console.error(err); $('#vbody', el).innerHTML = `<div class="card"><b>Something went wrong drawing this screen.</b><p class="muted small">${esc(err.message)}</p></div>`; }
   animateRings(el);
   $$('.heat', el).forEach((h) => { h.scrollLeft = h.scrollWidth; }); // newest weeks in view first
-  { const s = $('.subnav .on', el), k = state.view + '|' + subOf(state.view); if (s && el.__subK !== k) { el.__subK = k; const n = s.parentElement; n.scrollLeft = s.offsetLeft - (n.clientWidth - s.offsetWidth) / 2; } }
+  { const s = $('.subnav .on', el), k = state.view + '|' + subOf(state.view); if (s && el.__subK !== k) { el.__subK = k; requestAnimationFrame(() => { const n = s.parentElement; if (n && s.isConnected && n.offsetParent) n.scrollLeft = s.offsetLeft - (n.clientWidth - s.offsetWidth) / 2; }); } }
 }
 // Re-render only the active screen body (keeps scroll position).
 function refresh() { const y = window.scrollY; render(); window.scrollTo(0, y); }
@@ -17828,6 +17830,8 @@ function nvBar() {
     ${S && S[3].length > 1 && !P ? `<nav class="nv-sub" aria-label="${esc(S[1])} pages">${S[3].map((p) => `<button type="button" class="${a === p ? 'on' : ''}" data-h3go="${p}">${esc(nvLbl(p))}</button>`).join('')}</nav>` : ''}</div>`;
 }
 function nvMount() {
+  // The Hub 2.0 shell has its own app header + rail; the old section bar would be built and then removed, so skip it.
+  if (typeof happOn !== 'undefined' && happOn && window.APP_MODE === 'hub') return;
   if (window.APP_MODE !== 'hub' || state.view !== 'hub') return; const vb = document.querySelector('#view-hub #vbody'); if (!vb) return;
   vb.querySelector(':scope > .nv')?.remove(); vb.insertAdjacentHTML('afterbegin', nvBar());
   vb.querySelectorAll('.h5-crumb').forEach((x) => x.remove()); const act = h3Active(); document.querySelectorAll('.h3-side .h3-nv.in, .h3-side .h3-nv.on').forEach((x) => { if (x.dataset.h3go !== act) x.classList.remove('on', 'in'); });
@@ -21676,13 +21680,13 @@ document.addEventListener('click', (e) => { const n = e.target.closest('[data-na
 document.addEventListener('click', (e) => { if (e.target.closest('[data-apsearch]')) { e.preventDefault(); e.stopImmediatePropagation(); go('hub', 'search'); } }, true);
 function apBadge2(id) { const t = todayIso(); if (id === 'life') return (apBadge('tasks') || 0) + (apBadge('checkin') || 0); if (id === 'jarvis') return apBadge('jarvis'); if (id === 'directors') return ((doc('aos-directors') || {}).recs || []).filter((r) => r.status === 'new' && r.director).length ? 0 : 0; return 0; }
 // computer: right context panel on wide screens (3 things, next up, recent activity)
-function apCtx() { let el = document.getElementById('ap-ctx'); if (window.APP_MODE !== 'hub' || state.view !== 'hub' || innerWidth < 1400) { el?.remove(); document.documentElement.classList.remove('ap-ctx-on'); return; }
+const apWide = matchMedia('(min-width: 1400px)'); apWide.addEventListener?.('change', () => hubSafe(apCtx));
+function apCtx() { let el = document.getElementById('ap-ctx'); if (window.APP_MODE !== 'hub' || state.view !== 'hub' || !apWide.matches) { el?.remove(); document.documentElement.classList.remove('ap-ctx-on'); return; }
   if (!el) { el = document.createElement('aside'); el.id = 'ap-ctx'; el.setAttribute('aria-label', 'Context'); document.body.appendChild(el); } document.documentElement.classList.add('ap-ctx-on');
   const t = todayIso(), n = nowM(), nx = (hubSafe(() => dpItems(t), []) || []).filter((x) => !x.done && x.end > n).slice(0, 3), ev = hubSafe(() => HubEvents.recent(5), []) || [];
   el.innerHTML = `${h3Active() === 'home' ? '' : thrCard(t)}<section class="ctx-s"><h4>Next up</h4>${nx.length ? nx.map((x) => `<p class="small"><b>${esc(tdClock(x.st))}</b> ${esc(x.title)}</p>`).join('') : '<p class="small muted">Nothing else scheduled today.</p>'}</section>
     <section class="ctx-s"><h4>Recent activity</h4>${ev.length ? ev.map(evRow).join('') : '<p class="small muted">Activity shows up here as you log things.</p>'}</section>
     <section class="ctx-s"><h4>Ask JARVIS</h4><form class="ctx-ask" data-askj><input name="q" placeholder="Ask anything…" autocomplete="off"><button class="btn sm">Ask</button></form></section>`; }
-addEventListener('resize', () => hubSafe(apCtx));
 document.addEventListener('submit', (e) => { const f = e.target.closest('[data-askj]'); if (!f) return; e.preventDefault(); const q = f.q.value.trim(); if (!q) return; hubSafe(() => vjOpenPanel(false)); setTimeout(() => hubSafe(() => vjHandle(q)), 150); f.reset(); });
 
 // ---------- full apps inside the shell (same database; save before, reload after) ----------

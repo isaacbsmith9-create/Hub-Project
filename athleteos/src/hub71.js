@@ -86,13 +86,13 @@ document.addEventListener('click', (e) => { const n = e.target.closest('[data-na
 document.addEventListener('click', (e) => { if (e.target.closest('[data-apsearch]')) { e.preventDefault(); e.stopImmediatePropagation(); go('hub', 'search'); } }, true);
 function apBadge2(id) { const t = todayIso(); if (id === 'life') return (apBadge('tasks') || 0) + (apBadge('checkin') || 0); if (id === 'jarvis') return apBadge('jarvis'); if (id === 'directors') return ((doc('aos-directors') || {}).recs || []).filter((r) => r.status === 'new' && r.director).length ? 0 : 0; return 0; }
 // computer: right context panel on wide screens (3 things, next up, recent activity)
-function apCtx() { let el = document.getElementById('ap-ctx'); if (window.APP_MODE !== 'hub' || state.view !== 'hub' || innerWidth < 1400) { el?.remove(); document.documentElement.classList.remove('ap-ctx-on'); return; }
+const apWide = matchMedia('(min-width: 1400px)'); apWide.addEventListener?.('change', () => hubSafe(apCtx));
+function apCtx() { let el = document.getElementById('ap-ctx'); if (window.APP_MODE !== 'hub' || state.view !== 'hub' || !apWide.matches) { el?.remove(); document.documentElement.classList.remove('ap-ctx-on'); return; }
   if (!el) { el = document.createElement('aside'); el.id = 'ap-ctx'; el.setAttribute('aria-label', 'Context'); document.body.appendChild(el); } document.documentElement.classList.add('ap-ctx-on');
   const t = todayIso(), n = nowM(), nx = (hubSafe(() => dpItems(t), []) || []).filter((x) => !x.done && x.end > n).slice(0, 3), ev = hubSafe(() => HubEvents.recent(5), []) || [];
   el.innerHTML = `${h3Active() === 'home' ? '' : thrCard(t)}<section class="ctx-s"><h4>Next up</h4>${nx.length ? nx.map((x) => `<p class="small"><b>${esc(tdClock(x.st))}</b> ${esc(x.title)}</p>`).join('') : '<p class="small muted">Nothing else scheduled today.</p>'}</section>
     <section class="ctx-s"><h4>Recent activity</h4>${ev.length ? ev.map(evRow).join('') : '<p class="small muted">Activity shows up here as you log things.</p>'}</section>
     <section class="ctx-s"><h4>Ask JARVIS</h4><form class="ctx-ask" data-askj><input name="q" placeholder="Ask anything…" autocomplete="off"><button class="btn sm">Ask</button></form></section>`; }
-addEventListener('resize', () => hubSafe(apCtx));
 document.addEventListener('submit', (e) => { const f = e.target.closest('[data-askj]'); if (!f) return; e.preventDefault(); const q = f.q.value.trim(); if (!q) return; hubSafe(() => vjOpenPanel(false)); setTimeout(() => hubSafe(() => vjHandle(q)), 150); f.reset(); });
 
 // ---------- full apps inside the shell (same database; save before, reload after) ----------
