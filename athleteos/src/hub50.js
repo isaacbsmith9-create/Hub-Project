@@ -13,7 +13,7 @@ function jbBrief() { const t = todayIso(), n = nowM(), h = new Date().getHours()
   let night = ''; if (h >= 20) { const ex = (exList(t) || []).filter((x) => !/practice|game/.test(x.type || '')), mk = mkDay(t), meals = mealCount(t);
     night = `<div class="jb-night"><b>🌙 Tonight’s recap</b><span>${ex.length ? `🏋️ ${ex.length} workout${ex.length > 1 ? 's' : ''} · ${ex.reduce((a, x) => a + (+x.mins || 0), 0)} min` : '🏋️ No workout logged'} · ${mk ? `🎯 ${mk} makes · ` : ''}🍽️ ${meals} meal${meals === 1 ? '' : 's'} logged</span><div class="mo-acts sm"><button type="button" class="btn sm" data-wl="open">+ Log workout</button><button type="button" class="btn sm" data-h3go="plan">Plan tomorrow</button></div></div>`; }
   return `<section class="jb"><div class="jb-h"><span class="jb-av"></span><div><span class="jb-k">JARVIS · today in 10 seconds</span><p class="jb-today">${today}</p></div></div>
-    <div class="jb-one"><small>THE ONE THING</small><b>${one}</b></div>
+    <div class="jb-one"><small>The one thing</small><b>${one}</b></div>
     ${chips.length ? `<div class="jb-row"><small>Behind on</small>${chips.join('')}</div>` : ''}${next && !games.length ? `<p class="jb-next">⏭️ Next up: <b>${esc(next.title)}</b> at ${jbHM(next.st)}</p>` : ''}${night}</section>`; }
 { const _h = hmHtml; hmHtml = function () { const s = _h(); return s.replace('<div class="hm-grid">', (hubSafe(jbBrief, '') || '') + '<div class="hm-grid">'); }; }
 

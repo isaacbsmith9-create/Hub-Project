@@ -79,7 +79,7 @@ function hubAttention() {
 HUB.today = (el) => {
   const t = todayIso(), att = hubAttention(), wk = evStream(shiftIso(t, -6)), tod = evStream(t);
   const hr = new Date().getHours(), name = aos().profile?.name;
-  el.innerHTML = `<section class="hub-head"><p class="tiny muted">${fmtDL(t)}</p><h1>${hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</h1>
+  el.innerHTML = `<section class="hub-head"><p class="tiny muted">Today</p><h1>${esc(fmtDL(t))}</h1>
       <p class="hub-sum">${tod.length} things logged today across ${new Set(tod.map((e) => e.app)).size} apps · ${att.length ? `${att.length} need${att.length === 1 ? 's' : ''} attention` : 'nothing needs attention'}</p></section>
     <section aria-label="Your apps">${hubLauncher()}</section>
     <div class="grid two">

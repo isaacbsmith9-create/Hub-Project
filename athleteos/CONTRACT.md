@@ -778,3 +778,11 @@ Built on the hub15 voice foundation (`vxListen` dictation, `vxSpeak`), plus `nlP
 
 ## Game Lab (hub68)
 The Training app tab "Games" (page `gamelab`, deep link `#games`) writes to the shared season log `aos-games` (same fields as Season / Athlete OS, plus `defl` and `notes`). Film: the video is picked from the device each time (object URL, never uploaded). Tags go in `hub-film.games[gameId].tags` [{t, k, x, y, note}], with shot locations on a 50×47 half court. Includes: tag totals → box score (on confirm), zone splits, a decisions %, a JARVIS review (`review`), Decision-making evidence (good ÷ (good + bad) × 10, on tap), Coach `games`, Directors `gameLab`, and Voice ("open game lab", "my season stats"). Keyboard tagging while film is loaded: M/N 2pt, T/Y 3pt, F/G FT, A ast, R reb, O tov, D defl, S stl, P stop, B beat, +/- reads.
+
+## Unslop pass (design system, whole Hub)
+- Direction: the high-school gym at 6 AM. Warm graphite neutrals, gold #e0b44c as the only accent (primary action, selection, key number); green/red stay for good/bad.
+- Shared CSS (os.css, suite.css, look.css) rewritten once: decorative gradients and glows removed (conic rings, fades and court drawings kept), uppercase + wide tracking → sentence case, weights capped at 600, looping decoration stopped (loading/listening indicators kept), saturated colors mapped to accent/neutral/semantic.
+- Final token block at the end of look.css wins over every accent theme. Key numbers use JetBrains Mono tabular figures (`--f-num`). Inter for everything else.
+- hub69.js: interface icons (Home tiles, section tiles, apps, sidebar sections) use one line icon set (H3_I + US_I); emoji typed by the user are untouched.
+- Greeting headlines replaced by the date / "Today".
+- Credit: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.

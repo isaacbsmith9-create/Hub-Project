@@ -45,7 +45,7 @@ function h2Hero() {
   const calP = G.calories ? (T.calories || 0) / G.calories * 100 : 0, proP = G.protein ? (T.protein || 0) / G.protein * 100 : 0;
   const tile = (cls, ring, top, bottom, extra = '') => `<div class="h2-tile ${cls}">${ring}<div class="h2-tt"><b>${top}</b><small>${bottom}</small>${extra}</div></div>`;
   return `<section class="h2-hero">
-    <div class="h2-top"><div class="h2-hi"><small>${DOW[dt.getDay()].toUpperCase()} · ${MON[dt.getMonth()].toUpperCase()} ${dt.getDate()}</small><h1>${greet}</h1><p>${esc(sub)}</p></div>
+    <div class="h2-top"><div class="h2-hi"><small>Today</small><h1>${DOW[dt.getDay()]}, ${MON[dt.getMonth()]} ${dt.getDate()}</h1><p>${esc(sub)}</p></div>
       <button type="button" class="h2-rb" data-ml2="open" aria-label="Readiness ${rd ?? 'not set'}: open check-in">${h2Ring(rd ?? 0, rd == null ? '#64748b' : rd >= 75 ? '#22e3a0' : rd >= 55 ? '#ffb020' : '#ff4d5e', true, rd ?? '—', rdDone(t) ? 'READY' : 'CHECK IN')}</button></div>
     <div class="h2-tiles">
       ${tile('cal', h2Ring(calP, '#ff7a2f', false, Math.round(calP) + '%'), `${Math.round(T.calories || 0).toLocaleString()}<em>/${(G.calories || 0).toLocaleString()}</em>`, 'calories')}

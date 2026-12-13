@@ -35,7 +35,7 @@ function hxHero() {
     dueT ? `${dueT} thing${dueT > 1 ? 's' : ''} due today.` : '', over ? `${over} overdue.` : '', !dueT && !over && P.length ? `${Math.min(3, P.length)} priorities to move forward.` : ''].filter(Boolean).join(' ') || 'Nothing urgent. Good day to get ahead.';
   const next = left.slice(0, 3), tm = (hubSafe(() => tdItems(shiftIso(t, 1)), []) || []).filter((x) => x.type !== 'sleep' && !/^school/i.test(x.title))[0];
   return `<section class="hx-hero"><div class="hx-glow" aria-hidden="true"></div>
-    <p class="hx-date">${DOW[dt.getDay()]}, ${MON[dt.getMonth()]} ${dt.getDate()}</p><h1>${hxGreet()}.</h1><p class="hx-status">${esc(st)}</p>
+    <p class="hx-date">Today</p><h1>${DOW[dt.getDay()]}, ${MON[dt.getMonth()]} ${dt.getDate()}</h1><p class="hx-status">${esc(st)}</p>
     <div class="hx-next">${next.map((x, i) => `<span class="${i ? '' : 'first'}" style="--c:${x.color || '#5b6cff'}"><small>${x.st <= nowM() ? 'NOW' : tdClock(x.st)}</small>${esc(hubSafe(() => hcShort(x.title), x.title))}</span>`).join('')}${tm ? `<span class="tm"><small>TOMORROW</small>${esc(hubSafe(() => hcShort(tm.title), tm.title))} ${tdClock(tm.st)}</span>` : ''}</div></section>`;
 }
 function hxBrief(freeHtml) {

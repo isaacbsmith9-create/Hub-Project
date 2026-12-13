@@ -202,4 +202,4 @@ function h3Lines(root) {
   }
 }
 { const _r = render; render = function () { _r(); hubSafe(() => { const vb = document.querySelector('#view-hub #vbody'); if (vb) h3Lines(vb); }); }; }
-{ const _c = r3NowCard; r3NowCard = function () { return _c().replace('<span class="tiny muted">RIGHT NOW · ', '<span class="h3-kicker">⚡ RIGHT NOW · ').replace('<p class="small" style="margin:8px 0 0"><span class="muted">Then:</span>', '<p class="h3-then"><span>THEN</span>'); }; }
+{ const _c = r3NowCard; r3NowCard = function () { return _c().replace('<span class="tiny muted">RIGHT NOW · ', '<span class="h3-kicker">⚡ RIGHT NOW · ').replace('<p class="small" style="margin:8px 0 0"><span class="muted">Then:</span>', '<p class="h3-then"><span>Then</span>'); }; }

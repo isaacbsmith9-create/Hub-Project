@@ -62,7 +62,7 @@ function glDetail(g) { const F = glFilm().games[g.id] || { tags: [] }, T = F.tag
     <h4>Game review</h4>${F.review ? `<div class="gl-rev">${hubSafe(() => cchFmt(F.review.text), esc(F.review.text))}<small class="mz-mut">JARVIS · ${fmtD(isoDate(new Date(F.review.at)))}</small></div>` : ''}<div class="mo-acts sm"><button type="button" class="btn sm${F.review ? '' : ' primary'}" data-glrev="${g.id}">🧠 ${F.review ? 'Redo review' : 'Review this game with JARVIS'}</button>${reads >= 6 ? `<button type="button" class="btn sm" data-glev="${g.id}">Decision-making evidence</button>` : ''}</div></article>`; }
 HUB.gamelab = (el) => { const S = glSeason(), G = glGames(), sel = glSel && glGame(glSel);
   const tr = S.L.slice(-12); const mx = Math.max(10, ...tr.map((g) => g.pts || 0));
-  el.innerHTML = `<div class="mc gl"><header class="mz-hd mc-hd"><span>GAME LAB</span><h2>Games & film</h2><p>Your box scores, your film and what they say. Stats go into the same season log as Season and Coach.</p></header>
+  el.innerHTML = `<div class="mc gl"><header class="mz-hd mc-hd"><span>Game lab</span><h2>Games & film</h2><p>Your box scores, your film and what they say. Stats go into the same season log as Season and Coach.</p></header>
     <div class="mc-acts"><button type="button" class="btn primary" data-gladd>＋ Add game</button></div>
     ${S.n ? `<div class="mc-kpi">${[['Record', `${S.w}-${S.l}`], ['PPG', S.ppg], ['FG%', S.fg != null ? S.fg + '%' : '–'], ['3P%', S.tp != null ? S.tp + '%' : '–'], ['FT%', S.ft != null ? S.ft + '%' : '–'], ['Defl / game', S.dpg ?? '–']].map(([l, v]) => `<div><b>${v ?? '–'}</b><small>${l}</small></div>`).join('')}</div>` : ''}
     <div class="sk-wrap${sel ? ' has' : ''}"><div class="sk-main">

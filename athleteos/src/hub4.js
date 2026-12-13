@@ -96,7 +96,7 @@ function h4NightCard() {
   const bed = hubSafe(() => r3Bed(), '22:30') || '22:30', [bh, bm] = bed.split(':').map(Number), b = new Date(); b.setHours(bh, bm, 0, 0); if (bh < 12 && !early) b.setDate(b.getDate() + 1); if (bh >= 12 && early) b.setDate(b.getDate() - 1);
   const left = Math.round((b - Date.now()) / 60000);
   const first = (hubSafe(() => tdItems(tm), []) || []).find((x) => x.type !== 'sleep');
-  return `<section class="card h4-night"><p class="h4-kick">SLEEP MODE</p><div class="h4-lo"><b>${fmtClock(bed)}</b><span>${left > 0 ? `lights out in ${fmtDur(left)}` : 'lights out — it’s past your bedtime'}</span></div>
+  return `<section class="card h4-night"><p class="h4-kick">Sleep mode</p><div class="h4-lo"><b>${fmtClock(bed)}</b><span>${left > 0 ? `lights out in ${fmtDur(left)}` : 'lights out — it’s past your bedtime'}</span></div>
     ${h4FcLine()}
     <h4 class="cc-h">Tomorrow’s Top 3</h4>${top.length ? `<ol class="h4-top">${top.slice(0, 3).map((x) => `<li>${esc(x.title)}</li>`).join('')}</ol>` : `<p class="small muted" style="margin:4px 0 8px">Not picked yet. Pick them in Night shutdown below.</p>`}
     ${first ? `<p class="small muted" style="margin:6px 0 0">First up: <b>${esc(hubSafe(() => hcShort(first.title), first.title))}</b> ${tdClock(first.st)}</p>` : ''}
@@ -157,7 +157,7 @@ function h4TplUndo(silent) {
 function h4TplCard() {
   const T = h4TplDoc();
   if (T) return `<section class="card h4-tpl on"><span>${H4_TPL[T.kind][0]} <b>${H4_TPL[T.kind][1]}</b> template is on</span><button type="button" class="btn sm" data-h4tpl="undo">Undo</button></section>`;
-  return `<section class="card h4-tpl"><span class="tiny muted">QUICK TEMPLATE</span><div class="h4-tpls">${Object.entries(H4_TPL).map(([k, [e, l]]) => `<button type="button" class="chip" data-h4tpl="${k}">${e} ${l}</button>`).join('')}</div></section>`;
+  return `<section class="card h4-tpl"><span class="tiny muted">Quick template</span><div class="h4-tpls">${Object.entries(H4_TPL).map(([k, [e, l]]) => `<button type="button" class="chip" data-h4tpl="${k}">${e} ${l}</button>`).join('')}</div></section>`;
 }
 
 // ---------- monthly report ----------

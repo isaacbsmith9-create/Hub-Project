@@ -19,7 +19,7 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-nw
 function prRing() { const t = todayIso(), P = hubSafe(() => targets(t).protein, 0) || 0, got = Math.round(hubSafe(() => totalsOf(t).protein, 0) || 0); if (!P) return '';
   const p = Math.min(1, got / P), C = 2 * Math.PI * 30, h = new Date().getHours(), pace = Math.round(P * Math.min(1, Math.max(0, (h - 7) / 14))), behind = got < pace - 15;
   return `<button type="button" class="pr-ring card" data-h3go="fuel"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle cx="38" cy="38" r="30" fill="none" stroke="${p >= 1 ? '#3fd69b' : '#e9b949'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 38 38)"/></svg>
-    <span><small>PROTEIN TODAY</small><b>${got}<em> / ${P} g</em></b><i>${p >= 1 ? 'Goal hit ✓' : behind ? `Behind pace: aim for ~${pace} g by now` : `${P - got} g to go`}</i></span></button>`; }
+    <span><small>Protein today</small><b>${got}<em> / ${P} g</em></b><i>${p >= 1 ? 'Goal hit ✓' : behind ? `Behind pace: aim for ~${pace} g by now` : `${P - got} g to go`}</i></span></button>`; }
 { const _h = hmHtml; hmHtml = function () { const s = _h(); return s.replace('<div class="hm-grid">', (hubSafe(prRing, '') || '') + '<div class="hm-grid">'); }; }
 
 // ---------- 5 · plan next week (Fri–Sun): same engine, next Mon–Sun, around next week's games ----------

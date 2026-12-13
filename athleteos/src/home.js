@@ -12,7 +12,7 @@ RENDER.home = (el) => {
   el.innerHTML = `
   <section class="card hero">
     <p class="muted small">${esc(fmtDL(today))}</p>
-    <h1>${greeting()}${name ? ', ' + esc(name) : ''}</h1>
+    <h1>Today</h1>
     <div class="tagline">
       ${p.position ? `<span class="tag blue">${esc(p.position)}</span>` : ''}
       ${st.current ? `<span class="tag blue">🔥 ${st.current}-day training streak</span>` : ''}
