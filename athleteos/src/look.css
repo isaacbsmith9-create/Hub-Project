@@ -3037,8 +3037,15 @@ html[data-app="train"] .h3-tab{grid-template-columns:repeat(8,minmax(0,1fr))!imp
 .h3 .h2-hero::before, .h3 .hx-glow { display: none !important; }
 .h3 :is(.h3-side, .h3-top, .h3-tab) { background: #12110f !important; backdrop-filter: none !important; }
 /* per-page color coding becomes neutral; gold stays for what matters */
-.h3 :is(.hm-t, .ap-card, .ap-h, .nw, .bn-t, .cx, .sk, .ti, .op, .nt, .iqh, .gl) { --c: var(--fg-2) !important; --sc: var(--fg-2) !important; }
-.h3 :is(.hm-e, .ap-ic) { color: var(--fg-2); }
+/* Color coding: every section keeps its own bright color, flat (no glow, no gradient). Gold stays for actions. */
+.h3 .hm-t { background: color-mix(in srgb, var(--c) 13%, #181715) !important; border-color: color-mix(in srgb, var(--c) 38%, transparent) !important; }
+.h3 .hm-t.big { background: color-mix(in srgb, var(--c) 22%, #181715) !important; }
+.h3 .hm-t:hover { border-color: var(--c) !important; }
+.h3 .hm-e { color: var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); border-radius: 12px; padding: 7px; line-height: 0; filter: none; }
+.h3 .hm-a { color: var(--c); }
+.h3 .hm-n { color: color-mix(in srgb, var(--c) 70%, #8a847a); }
+.h3 .ap-ic { color: var(--c); }
+.h3 .ap-card { background: color-mix(in srgb, var(--c) 10%, #181715); }
 .h3 :is(.hm-e, .ap-ic) .h3-ic { width: 22px; height: 22px; }
 .h3 .h3-nv.on, .h3 .h3-tab .on { color: var(--accent) !important; }
 /* scoreboard figures: key numbers in one mono numeral face */
