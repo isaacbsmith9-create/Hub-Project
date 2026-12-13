@@ -792,3 +792,12 @@ The Training app tab "Games" (page `gamelab`, deep link `#games`) writes to the 
 - The app always follows the page: before each render, if the page is not in the current app, happOn becomes the app that owns it (`ap7Of`). Unknown pages fall back to Today.
 - Home (`home`) is a launcher: 7 colored tiles only. "Apps" (tab bar + header) returns to it; the desktop sidebar ends with an app switcher.
 - Links: #today #train #fuel #plan #jarvis #money #mind (plus the older deep links). All apps share one database.
+
+## Rebuild, phase 1: one app, 16 apps inside (hub70.js replaces the 7-app split)
+- AP7 now lists 16 apps: today, checkin, calendar, tasks, workouts, shooting, gamelab, iq, fuel, body, habits, jarvis, review, goals, money, mind. Each owns its pages; the app follows the page (ap7Of).
+- Home = phone-style home screen: date, week scoreboard (makes vs goal, workout days, protein days), today's 3 things, 16 bright icons with badges (tasks due, check-ins, 3 things left, new JARVIS ideas).
+- Phone: the tab bar is a dock (Home · Log · Voice · Search); the floating voice orb is hidden under 880px. Computer: the sidebar is the app rail (icons, badges, the open app's pages).
+- Log sheet (dock or key L): makes (vjLogShots), water (addWater), workout (vjLogWorkout), food (Tell the Hub), shortcuts to Game Lab and check-ins.
+- New pages: `shoot` (Shooting scoreboard, 8-week chart, goal in hub-shots) and `nightly` (4 questions, doc hub-reflect.days[date]; "change" goes onto tomorrow's 3 things).
+- New doc hub-three.days[date] = [{t, done}] (max 3), shown on Home and on top of Today.
+- Not yet rebuilt inside: the other apps still use their existing pages; phases 2-3 rewrite them one by one onto the scoreboard layout.
