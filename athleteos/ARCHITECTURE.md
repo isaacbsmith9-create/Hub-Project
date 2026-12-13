@@ -38,3 +38,12 @@ Docs are saved whole (last write wins), so the shell flushes before opening a fr
 | Automations (hub-auto rules, approvals, history) | Implemented. Listed in Settings |
 | Overlap | Several older dashboards (Command Center vs Home vs Life overview) cover the same ground; Home is now the single overview |
 | Not built yet | Push notifications to the phone (needs a Claude scheduled task); Director permission *enforcement* inside Director prompts (manifests document access; Directors still read through `Ecosystem.dirx`); speed (all code still loads at once) |
+
+## Wave 2 (hub73.js)
+- **Ask the Directors:** `hubCouncil(q)` from Home, Reports, College or voice ("ask the directors …"). JARVIS picks 2–5 Directors (keyword fallback). It runs the existing Director HQ meeting: positions, then challenges, then the Chief Coordinator's synthesis. Each Director only receives its assigned data categories (`dxData(cats)`). "Ask my <name> director …" opens that Director's chat with the question. The shell reaches Directors only through `Ecosystem.dirx` (live, ai, startMeeting, openChat).
+- **Reports (`jreport`, JARVIS):** weekly review and nutrition-vs-training table from real logs ("—" = not logged), a comparison with last week, and an optional JARVIS Keep/Stop/Improve written only from those numbers. Voice: "give me my weekly review", "compare my nutrition and training".
+- **Automations (`flows`, Settings):** rules on HubEvents with trigger, condition, action, approval and history (`hub-flows`). Actions: a note to a Director (`hub-dirinbox`, shown on Director HQ) or a task proposal that waits for your OK before going into gp-core. Rules run once per event. Project milestones due within 3 days become JARVIS events.
+- **Connections (`xapp`, Life Intelligence):** Pearson r over 90 days for six cross-app pairs. A pair shows only when 8+ days have both values; below |0.3| it reads "no clear link", and every result is labeled "a pattern, not proof".
+- **Recovery Lens:** Athlete OS training load and acute:chronic ratio next to recovery.
+- **Student Lens:** College planning (`college`, doc hub-college): school list plus sophomore, junior and senior checklists.
+- **Not done:** per-app code splitting (speed), phone notifications (Claude scheduled task), Director permission editing in the UI (categories are edited in Director HQ).
