@@ -4038,6 +4038,39 @@ html.h3 .wrap { overflow-x: clip; max-width: 100vw; }
 .h3 .li-t .big b:first-of-type { color: #3fd69b; } .h3 .li-t .big { background: rgba(245,200,76,.05); }
 .h3 .li-w { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; height: 110px; align-items: end; margin: 10px 0 6px; } .h3 .li-w > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 3px; } .h3 .li-w i { width: 70%; border-radius: 5px 5px 2px 2px; background: #f5c84c; box-shadow: 0 0 12px -4px #f5c84c; min-height: 2px; max-height: 70px; } .h3 .li-w small { font: 600 11px var(--f-num); } .h3 .li-w em { font-size: 10px; color: var(--muted); font-style: normal; white-space: nowrap; }
 .h3 .sa-c { border-color: rgba(245,200,76,.35); box-shadow: 0 0 24px -12px #f5c84c; } .h3 .sa-n { font: 700 26px var(--f-num); color: #f5c84c; } .h3 .sa-c p { margin: 4px 0; }
+/* ===== unslop pass (bright mode kept: app icons, washes, rings and app-color glows stay) ===== */
+/* one line-icon set replaces emoji; icons take their text's colour */
+.us-t { display: inline; }
+.us-i { width: 1.05em; height: 1.05em; vertical-align: -0.16em; margin-right: .38em; flex: none; display: inline-block; }
+.us-t .us-i:last-child:not(:first-child) { margin: 0 0 0 .3em; }
+button .us-i, .chip .us-i { opacity: .9; }
+/* sentence case: no shouting uppercase labels, no wide tracking on small text */
+.h3 .rg-t small, .h3 .gdy-hero small, .h3 .gdy-ban small, .h3 .mc-hero small, .h3 .mc-op small, .h3 .mc-c small, .h3 [class*="-k"] > small, .h3 .eyebrow, .h3 .kicker { text-transform: none !important; letter-spacing: .01em !important; }
+.h3 .rg-t small { font-size: 12px; }
+/* hierarchy from size and colour, not heavy weight */
+.h3 h1, .h3 h2 { font-weight: 600; letter-spacing: -.01em; } .h3 h3, .h3 h4 { font-weight: 600; }
+.h3 b, .h3 strong { font-weight: 600; }
+/* numbers: one figure style; words never in the mono face */
+.h3 .dv-strip b { font: 600 15px/1.25 var(--f-ui, inherit) !important; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h3 .dv-strip small { margin-bottom: 2px; }
+.h3 .dv-strip button { padding: 10px 12px; }
+.h3 .xsb-k b, .h3 .sc-r b, .h3 .li-t b { font-variant-numeric: tabular-nums; }
+/* app tabs: only the open tab carries the app colour; the rest are quiet hairline chips */
+.h3 .ap-tabs button:not(.on) { border-color: rgba(255, 255, 255, .1) !important; color: #bdb7ad !important; background: rgba(255, 255, 255, .02) !important; box-shadow: none !important; }
+.h3 .ap-tabs button { padding-inline: 16px; }
+/* spacing rhythm: one gap between cards, one padding inside them */
+.h3 #vbody { row-gap: 16px !important; } .h3 #vbody > * { margin-block: 0 !important; }
+.h3 .card { padding: 20px; } @media (max-width: 520px) { .h3 .card { padding: 16px; } }
+.h3 .card > h3:first-child { margin-top: 0; margin-bottom: 8px; }
+/* links read as links, not loud underlines */
+.h3 .linkish { text-decoration: none; color: #c9c3b8; } .h3 .linkish:hover { color: #fff; }
+/* motion: colour/opacity only, no catch-all transitions */
+.h3 button, .h3 .chip, .h3 a { transition-property: color, background-color, border-color, opacity, transform, box-shadow; transition-duration: .16s; transition-timing-function: cubic-bezier(.2, .7, .2, 1); }
+/* empty Sunday report: no placeholder dash in the score slot */
+.h3 .sa-n:empty, .h3 .sa-c .sa-n { min-width: 0; }
+.h3 #vbody > :is(div, section, nav, article, aside):empty { display: none !important; }
+.h3 .us-t .us-i:not(:first-child) { margin-left: .1em; }
+.h3 .de-r button, .h3 [class^="de-"] button { font-family: var(--f-ui, inherit); }
 
 </style>
 <div class="wrap">
@@ -21875,7 +21908,7 @@ const NAV5 = [['home', 'Home'], ['applib', 'Apps'], ['jarvis', 'JARVIS'], ['dire
     side.innerHTML = `<div class="ap-rail">${NAV5.map(([k]) => row(HubApps.get(k))).join('')}<small class="ap-rh">Applications</small>${HubApps.apps().map(row).join('')}</div>`; }
   const hd = document.querySelector('#view-hub #vbody > .ap-h'); if (hd) { hd.style.setProperty('--c', a.color); const back = hd.querySelector('.ap-back'); if (back) back.outerHTML = `<button type="button" class="ap-back" data-nav5="${a.kind === 'app' ? 'applib' : 'home'}">${apIco(a.kind === 'app' ? 'apps' : 'home')}<span>${a.kind === 'app' ? 'Apps' : 'Home'}</span></button>`;
     const ic = hd.querySelector('.ap-ic'); if (ic) ic.innerHTML = apIco(a.icon); hd.querySelector('.ap-id small')?.remove(); const nav = hd.querySelector('.ap-tabs'); if (nav) { if (a.pages.length < 2) nav.remove(); else nav.innerHTML = a.pages.filter((p) => SUBS.hub.some((s) => s[0] === p)).map((p) => `<button type="button" class="${p === cur ? 'on' : ''}" data-h3go="${p}">${esc(HAPP_LBL[p] || nvLbl(p))}</button>`).join(''); }
-    if (!hd.querySelector('.ap-tools')) hd.insertAdjacentHTML('beforeend', `<div class="ap-tools">${a.full && !FR_PAGES.has(cur) ? `<button type="button" class="btn sm ghost" data-h3go="fr${a.id}">Full app</button>` : ''}<button type="button" class="icon-btn" data-aplog title="Log (L)" aria-label="Log">${apIco('log')}</button><button type="button" class="icon-btn" data-nav5="search" title="Search" aria-label="Search">${apIco('search')}</button></div>`); }
+    if (!hd.querySelector('.ap-tools')) hd.insertAdjacentHTML('beforeend', `<div class="ap-tools">${a.full && !FR_PAGES.has(cur) && !(a.tabs || []).includes("fr" + a.id) ? `<button type="button" class="btn sm ghost" data-h3go="fr${a.id}">Full app</button>` : ''}<button type="button" class="icon-btn" data-aplog title="Log (L)" aria-label="Log">${apIco('log')}</button><button type="button" class="icon-btn" data-nav5="search" title="Search" aria-label="Search">${apIco('search')}</button></div>`); }
   const brand = document.querySelector('.h3-brand b'); if (brand) brand.textContent = cur === 'home' ? 'The Hub' : a.name;
   apCtx(); }); }; }
 document.addEventListener('click', (e) => { const n = e.target.closest('[data-nav5]'); if (!n) return; e.preventDefault(); e.stopImmediatePropagation(); const k = n.dataset.nav5;
@@ -21903,9 +21936,9 @@ for (const a of HubApps.all().filter((x) => x.full)) { const k = 'fr' + a.id; SU
 // ---------- Applications (library) ----------
 SUBS.hub.push(['applib', 'Applications']); H3_I.applib = APIC.home;
 HUB.applib = (el) => { const A = HubApps.all().filter((x) => x.kind === 'app');
-  el.innerHTML = `<section class="hub-head"><h1>Applications</h1><p class="hub-sum">${A.filter((x) => hubAppOn(x.id)).length} installed · one shared database · each app owns its own records.</p></section>
-  <div class="al-grid">${A.map((a) => { const on = hubAppOn(a.id); return `<article class="al-c${on ? '' : ' off'}" style="--c:${a.color}"><header><span class="al-i">${apIco(a.icon)}</span><div><b>${esc(a.name)}</b><small>v${esc(a.version)} · ${on ? 'On' : 'Off'}</small></div></header><p class="small">${esc(a.desc || '')}</p>
-    <details><summary class="tiny">Data, Directors, events</summary><p class="tiny muted"><b>Owns:</b> ${esc(a.owns.join(', ') || '—')}<br><b>Reads:</b> ${esc(a.reads.join(', ') || '—')}<br><b>Directors with access:</b> ${esc(a.directors.join(', ') || '—')}<br><b>Sends events:</b> ${esc(a.events.join(', ') || '—')}</p></details>
+  el.innerHTML = `<section class="hub-head"><h1>Applications</h1><p class="hub-sum">${A.filter((x) => hubAppOn(x.id)).length} apps on · they all share one set of your data</p></section>
+  <div class="al-grid">${A.map((a) => { const on = hubAppOn(a.id); return `<article class="al-c${on ? '' : ' off'}" style="--c:${a.color}"><header><span class="al-i">${apIco(a.icon)}</span><div><b>${esc(a.name)}</b><small>${on ? 'On' : 'Off'}</small></div></header><p class="small">${esc(a.desc || '')}</p>
+    <details><summary class="tiny">What it can see</summary><p class="tiny muted"><b>Owns:</b> ${esc(a.owns.join(', ') || '—')}<br><b>Reads:</b> ${esc(a.reads.join(', ') || '—')}<br><b>Directors with access:</b> ${esc(a.directors.join(', ') || '—')}<br><b>Sends events:</b> ${esc(a.events.join(', ') || '—')}</p></details>
     <div class="al-b">${on ? `<button type="button" class="btn sm" data-app-open="${a.id}">Open</button>` : ''}${a.full && on ? `<button type="button" class="btn sm ghost" data-h3go="fr${a.id}">Full app</button>` : ''}<button type="button" class="btn sm ghost" data-alt="${a.id}">${on ? 'Turn off' : 'Turn on'}</button></div></article>`; }).join('')}</div>
   <p class="tiny muted">Turning an app off only hides it. Its data stays saved.</p>`; };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-alt]'); if (!b) return; const D = apsDoc(), id = b.dataset.alt; D.off = hubAppOn(id) ? [...(D.off || []), id] : (D.off || []).filter((x) => x !== id); persist('hub-apps2'); HubEvents.emit('app.toggled', { app: 'settings', title: `${HubApps.get(id).name} turned ${hubAppOn(id) ? 'on' : 'off'}` }); refresh(); });
@@ -22167,7 +22200,7 @@ hubSafe(() => VJ_INTENTS.unshift(
 { const _h = HUB.home; HUB.home = (el) => { _h(el); hubSafe(() => { const f = el.querySelector('.hc [data-askj]'); f?.closest('.hc')?.querySelector('.hc-q')?.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-council-q>Ask the Directors…</button><button type="button" class="chip" data-h3go="jreport">Weekly review</button>`); }); }; }
 document.addEventListener('click', (e) => { if (!e.target.closest('[data-council-q]')) return; const q = document.querySelector('.hc [data-askj] input')?.value.trim(); if (!q) { toast('Type the question in the JARVIS box first'); document.querySelector('.hc [data-askj] input')?.focus(); return; } hubCouncil(q).then((r) => toast(r.reply)); });
 { const _l = HUB.applib; HUB.applib = (el) => { _l(el); hubSafe(() => el.querySelectorAll('.al-c').forEach((c) => { const id = c.querySelector('[data-alt]')?.dataset.alt; if (!id) return; const L = HubEvents.recent(400, { app: id }), wk = L.filter((e) => Date.now() - e.at < 7 * 864e5).length;
-  c.querySelector('header small').insertAdjacentHTML('beforeend', ` · ${wk} event${wk === 1 ? '' : 's'} this week${L[0] ? ` · last ${evAgo(L[0].at)}` : ''}`); })); }; }
+  c.querySelector('header small').insertAdjacentHTML('beforeend', L[0] ? ` · used ${evAgo(L[0].at)}` : ''); })); }; }
 // Recovery Lens: training load next to recovery (Athlete OS load math, unchanged)
 { const _rc = HUB.recov; HUB.recov = (el) => { _rc(el); hubSafe(() => { const L = loadStats(todayIso()); el.querySelector('.xsb')?.insertAdjacentHTML('afterend', `<section class="card"><h3>Training load (from Athlete OS)</h3><p class="small">This week ${Math.round(L.acute)} load units${L.acwr != null ? ` · acute:chronic ratio <b>${L.acwr.toFixed(2)}</b> ${L.acwr > 1.3 ? '(higher than usual: keep hard work in check)' : L.acwr < 0.8 ? '(lighter than usual)' : '(normal range)'}` : ' · ratio appears after 3 weeks of history'}</p></section>`); }); }; }
 
@@ -23298,7 +23331,7 @@ function sa_tick() { const t = todayIso(), dow = parseIso(t).getDay(), D = scDoc
   if (dow === 0) { const r = sa_build(m0, false); if (r && JSON.stringify(r.lines) !== JSON.stringify(D.weeks[m0]?.auto?.lines)) { D.weeks[m0] = { ...(D.weeks[m0] || {}), auto: r }; ch = true; if (!D.weeks[m0].notified) { D.weeks[m0].notified = 1; HubEvents.emit('scorecard.report', { id: 'sa:' + m0, app: 'intel', page: 'scorecard', title: r.empty ? 'Sunday report: nothing logged this week' : `Sunday report: ${r.overall}/100`, notify: 'JARVIS' }); } } }
   if (!D.weeks[last]?.auto?.final) { const r = sa_build(last, true); if (r) { D.weeks[last] = { ...(D.weeks[last] || {}), auto: r }; ch = true; } }
   if (ch) persist('hub-score2'); }
-const sa_card = (mon, A, home) => `<section class="card sa-c"><div class="lp-h"><h3>${home ? 'Sunday report' : A.final ? 'Final weekly report' : 'Sunday report'} · week of ${esc(fmtD(mon))}</h3><b class="sa-n">${A.empty ? '—' : A.overall}</b></div>${A.lines.map((l) => `<p class="small">${esc(l)}</p>`).join('')}${home ? '<button type="button" class="linkish tiny" data-h3go="scorecard">Scorecard & reflection →</button>' : '<p class="tiny muted">Built automatically from your Scorecard every Sunday and locked on Monday. Doesn’t use any Claude usage.</p>'}</section>`;
+const sa_card = (mon, A, home) => `<section class="card sa-c"><div class="lp-h"><h3>${home ? 'Sunday report' : A.final ? 'Final weekly report' : 'Sunday report'} · week of ${esc(fmtD(mon))}</h3>${A.empty ? "" : `<b class="sa-n">${A.overall}</b>`}</div>${A.lines.map((l) => `<p class="small">${esc(l)}</p>`).join('')}${home ? '<button type="button" class="linkish tiny" data-h3go="scorecard">Scorecard & reflection →</button>' : '<p class="tiny muted">Built automatically from your Scorecard every Sunday and locked on Monday. Doesn’t use any Claude usage.</p>'}</section>`;
 { const _s = HUB.scorecard; HUB.scorecard = (el) => { hubSafe(sa_tick); _s(el); hubSafe(() => { const D = scDoc(), t = todayIso(), m0 = mondayOf(t), k = D.weeks[m0]?.auto ? m0 : D.weeks[shiftIso(m0, -7)]?.auto ? shiftIso(m0, -7) : null; if (k) el.querySelector('.xsb')?.insertAdjacentHTML('afterend', sa_card(k, D.weeks[k].auto)); }); }; }
 { const _h = HUB.home; HUB.home = (el) => { _h(el); hubSafe(() => { const t = todayIso(), dow = parseIso(t).getDay(); if (dow !== 0 && dow !== 1) return; sa_tick(); const D = scDoc(), k = dow === 0 ? mondayOf(t) : shiftIso(mondayOf(t), -7), A = D.weeks[k]?.auto; if (A) (el.querySelector('.dv-strip') || el.querySelector('.hc-rings'))?.insertAdjacentHTML('afterend', sa_card(k, A, true)); }); }; }
 setTimeout(() => { hubSafe(deSeed); hubSafe(sa_tick); }, 3500);
@@ -23310,6 +23343,68 @@ hubSafe(() => { const Lr = HubApps.get('learn'); Lr.tabs = ['univ', 'lpath', 'kr
 { const _c = cchCtx; cchCtx = function () { const o = _c(); hubSafe(() => { o.learningPaths = lp_all().map((p) => { const G = lp_prog(p); return { path: p.title, goal: p.goal, pct: G.pct, next: p.steps[G.next]?.t || 'finished' }; });
   const W = scDoc().weeks[mondayOf(todayIso())]?.auto || scDoc().weeks[shiftIso(mondayOf(todayIso()), -7)]?.auto; if (W) o.weeklyScorecardReport = W.lines; const R = li_drivers('habits'); if (R.rows.length) o.lifeDrivers = R.rows.slice(0, 4).map((r) => `${LI_F[r.f][0]}: best days ${r.a} vs worst ${r.b}`); }); return o; }; }
 hubSafe(() => { VJ_INTENTS.unshift([/\b(life intelligence|what drives|good (days|weeks)|bad (days|weeks)|why was my week)\b/i, () => ({ reply: 'Opening Life Intelligence: your best vs worst days and weeks across every app.', nav: 'lifeint' })], [/\blearning paths?\b/i, () => ({ reply: 'Opening your learning paths.', nav: 'lpath' })]); });
+
+// ---- hub83.js ----
+// ===== hub83: unslop pass — one line-icon set instead of emoji, quieter copy; bright app colors stay =====
+// Extra line icons (same 24px / stroke style as HV_I in hub17).
+Object.assign(HV_I, {
+  '☀': '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+  '📥': '<path d="M12 4v10m-4-4 4 4 4-4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  '⚙': '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  '🛡': '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/>',
+  '🎤': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  '🔁': '<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
+  '🗂': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  '💵': '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', '💰': '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  '🧩': '<path d="M9 4h3a2 2 0 1 1 4 0h3v5a2 2 0 1 1 0 4v6h-5a2 2 0 1 0-4 0H4v-6a2 2 0 1 0 0-4V4z"/>',
+  '✍': '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>', '📖': '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+  '🔊': '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
+  '🏃': '<circle cx="14" cy="4.5" r="1.8"/><path d="M8 21l3-6 3 2v4M6 12l3-4 4 1 3 3 3 1M11 15l2-6"/>',
+  '🛰': '<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>',
+  '🤼': '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14a5 5 0 0 1 5.5 5"/>',
+  '👥': '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14a5 5 0 0 1 5.5 5"/>',
+  '📸': '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', '📷': '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  '🛏': '<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="7" cy="11" r="1.5"/>',
+  '🧹': '<path d="M14 4l-3 7M6 13h10l2 7H4z"/>', '⏱': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>', '⌛': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',
+  '🔒': '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', '🔔': '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  '📞': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', '✉': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  '🎮': '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M7 12h4M9 10v4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/>',
+  '🥗': '<path d="M4 11h16a8 8 0 0 1-16 0zM8 11c0-3 2-5 4-5s4 2 4 5"/>', '🍎': '<path d="M12 7c-4-2-8 0-8 5s3 9 5 9c1 0 2-.5 3-.5s2 .5 3 .5c2 0 5-4 5-9s-4-7-8-5zM12 7c0-2 1-3 3-4"/>',
+  '🥤': '<path d="M7 7h10l-1.5 14h-7zM12 7l2-4"/>', '☕': '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17"/>',
+  '💬': '<path d="M4 5h16v11H9l-5 4z"/>', '🗣': '<path d="M4 5h16v11H9l-5 4z"/>', '❓': '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.5"/>',
+  '🔍': '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', '🧘': '<circle cx="12" cy="5" r="2"/><path d="M4 18c3-1 5-2 8-2s5 1 8 2M12 9v5M8 12l4-2 4 2"/>',
+  '😊': '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>', '🙂': '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  '📉': '<path d="M4 6l6 6 4-4 6 7M20 11v4h-4"/>', '💻': '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>', '🖥': '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>',
+  '🎓': '<path d="m2 9 10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>', '🏫': '<path d="m2 9 10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>', '🧮': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+  '🦵': '<path d="M10 3v8l-3 9h4l3-8V3"/>', '🩺': '<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>', '💊': '<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/>',
+  '🌡': '<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/>', '🥛': '<path d="M8 3h8v4l2 3v11H6V10l2-3z"/>', '🍳': '<circle cx="10" cy="13" r="6"/><circle cx="10" cy="13" r="2"/><path d="m15 9 6-6"/>',
+});
+['🔥', '🏆', '💪', '📚', '🏀', '🎯', '💧', '😴', '⚡', '📊', '📅', '🗓'].forEach((k) => { if (!HV_I[k] && HV_I[k + '️']) HV_I[k] = HV_I[k + '️']; });
+// Plain glyphs that stay text: checks, crosses, stars (ratings), arrows, bullets.
+const US_KEEP = new Set(['✓', '✔', '✕', '✗', '★', '☆', '←', '→', '↑', '↓', '↗', '↘', '·', '•', '◆', '◇', '▲', '▼', '♥']);
+const US_RE = /(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B06}\u{23F0}-\u{23FA}\u{231A}\u{231B}\u{2190}-\u{21FF}\u{2934}\u{2935}\u{25B6}\u{1F1E6}-\u{1F1FF}])(?:\u{FE0F}|\u{200D}[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\u{FE0F}?|[\u{1F3FB}-\u{1F3FF}])*/gu;
+const us_key = (e) => { const b = e.replace(/[\u{FE0F}\u{1F3FB}-\u{1F3FF}]/gu, '').replace(/\u{200D}.*/u, ''); return HV_I[e] ? e : HV_I[b] ? b : HV_I[b + '\u{FE0F}'] ? b + '\u{FE0F}' : null; };
+const us_ic = (k) => `<svg class="us-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HV_I[k]}</svg>`;
+// Skip what the person typed (notes, chat, journal) so their own emoji stay theirs; also skip inputs and code.
+const US_SKIP = 'textarea,input,select,code,pre,svg,script,style,.us-raw,.nt-body,.jr-ai,.cch-msg,.vj-msg,.chat,.msg,.bubble,.kn-body,.note-body,[contenteditable]';
+function usIcons(root) { if (!root) return; const W = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (US_RE.test(n.nodeValue) && !n.parentElement?.closest(US_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) }), L = [];
+  US_RE.lastIndex = 0; let n; while ((n = W.nextNode())) { L.push(n); US_RE.lastIndex = 0; }
+  for (const t of L) { const s = t.nodeValue; US_RE.lastIndex = 0; let out = '', last = 0, any = false, m;
+    while ((m = US_RE.exec(s))) { const e = m[0]; if (US_KEEP.has(e.replace(/\u{FE0F}/gu, ''))) continue; const k = us_key(e), lead = !s.slice(0, m.index).trim(), alone = !s.replace(e, '').trim();
+      out += esc(s.slice(last, m.index)); last = m.index + e.length; any = true;
+      if (k) out += us_ic(k); // decoration with a known meaning → line icon in the text's own color
+      else if (!lead && !alone) out += esc(e); // an unknown emoji inside a sentence stays (could be meaningful)
+      if ((k || lead || alone) && s[last] === ' ') last++; }
+    if (!any) continue; out += esc(s.slice(last)); const sp = document.createElement('span'); sp.className = 'us-t'; sp.innerHTML = out; if (!sp.textContent.trim() && !sp.querySelector('svg')) { t.nodeValue = ''; continue; } t.replaceWith(sp); } }
+{ const _r = render; render = function () { _r(); if (window.APP_MODE !== 'hub') return; hubSafe(() => usIcons(document.getElementById('view-hub'))); }; }
+// Sheets, toasts and the top bar are drawn outside the view; catch them as they appear.
+hubSafe(() => { const mo = new MutationObserver((M) => { for (const r of M) for (const a of r.addedNodes) if (a.nodeType === 1 && !a.closest?.('#view-hub, #vj, .vj, .vj-in, .cf-ov') && !a.closest?.(US_SKIP) && !a.querySelector?.('input, textarea')) usIcons(a); }); mo.observe(document.body, { childList: true, subtree: true }); });
+// Copy: no exclamation marks in interface text.
+hubSafe(() => { const _t = toast; toast = function (m, ...a) { return _t(typeof m === 'string' ? m.replace(/!+(?=\s|$)/g, '.').replace(/\.\.$/, '.') : m, ...a); }; });
+// Clutter: inside an app, the page header's kicker repeats the app name shown just above it; empty placeholders add gaps.
+{ const _r = render; render = function () { _r(); if (window.APP_MODE !== 'hub') return; hubSafe(() => { const vb = document.querySelector('#view-hub #vbody'), a = HubApps.get(happOn); if (!vb) return;
+  if (a) { const nm = a.name.replace(/\s+/g, '').toLowerCase(); vb.querySelectorAll('.hub-head :is(small,.eyebrow,.kicker,p.k)').forEach((k) => { if (k.textContent.replace(/\s+/g, '').toLowerCase() === nm) k.hidden = true; }); }
+   }); }; }
 
 // ---- main.js ----
 // ===================== boot =====================
