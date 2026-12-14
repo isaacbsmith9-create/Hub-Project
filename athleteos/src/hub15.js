@@ -225,10 +225,11 @@ document.addEventListener('click', (e) => {
 // ---------- voice foundation ----------
 // Input: the artifact's dictation capability (real, same one Tell the Hub uses). Output: the browser's speech synthesis
 // when the device offers it. Window.Ecosystem.voice = { listen, speak, can } is the integration point.
-let vxDict = null, vxOn = false;
+let vxDict = null, vxOn = false, vxCur = {};
 async function vxListen(onText, onEnd) {
-  if (vxOn) { try { await vxDict?.stop(); } catch {} vxOn = false; onEnd?.(); return; }
-  if (!vxDict && window.claude?.use) { try { vxDict = await claude.use('dictation'); } catch { vxDict = null; } if (vxDict) { vxDict.onPartial?.(({ text }) => vxOn && onText?.(text, false)); vxDict.onFinal?.(({ text }) => onText?.(text, true)); vxDict.onState?.(({ state }) => { if (state === 'idle' && vxOn) { vxOn = false; onEnd?.(); } }); } }
+  if (vxOn) { vxCur = {}; try { await vxDict?.stop(); } catch {} vxOn = false; onEnd?.(); return; }
+  vxCur = { onText, onEnd };
+  if (!vxDict && window.claude?.use) { try { vxDict = await claude.use('dictation'); } catch { vxDict = null; } if (vxDict) { vxDict.onPartial?.(({ text }) => vxOn && vxCur.onText?.(text, false)); vxDict.onFinal?.(({ text }) => vxCur.onText?.(text, true)); vxDict.onState?.(({ state }) => { if (state === 'idle' && vxOn) { vxOn = false; const e = vxCur.onEnd; e?.(); } }); } }
   if (!vxDict) return toast('Voice input needs the Claude app (dictation). Your keyboard’s 🎤 works too.');
   try { await vxDict.start(); vxOn = true; } catch (e) { toast(e?.code === 'not_granted' ? 'Allow Dictation for this page to talk to the Hub' : 'Voice isn’t available right now'); }
 }
