@@ -226,14 +226,19 @@ document.addEventListener('click', (e) => {
 // Input: the artifact's dictation capability (real, same one Tell the Hub uses). Output: the browser's speech synthesis
 // when the device offers it. Window.Ecosystem.voice = { listen, speak, can } is the integration point.
 let vxDict = null, vxOn = false, vxCur = {};
+let vxReady = false;
+// resolve dictation once at load so start() can run straight from a tap (the runtime requires it)
+async function vxPrep() { if (vxReady) return vxDict; try { vxDict = window.claude?.use ? await claude.use('dictation') : null; } catch { vxDict = null; } vxReady = true;
+  if (vxDict) { vxDict.onPartial?.(({ text }) => vxOn && vxCur.onText?.(text, false)); vxDict.onFinal?.(({ text }) => vxCur.onText?.(text, true)); vxDict.onState?.(({ state }) => { if (state === 'idle' && vxOn) { vxOn = false; const e = vxCur.onEnd; e?.(); } }); } return vxDict; }
+setTimeout(() => { vxPrep().then(() => hubSafe(() => { if (typeof dm !== 'undefined' && dm.on) dm_draw(); })); }, 600);
 async function vxListen(onText, onEnd) {
   if (vxOn) { vxCur = {}; try { await vxDict?.stop(); } catch {} vxOn = false; onEnd?.(); return; }
   vxCur = { onText, onEnd };
-  if (!vxDict && window.claude?.use) { try { vxDict = await claude.use('dictation'); } catch { vxDict = null; } if (vxDict) { vxDict.onPartial?.(({ text }) => vxOn && vxCur.onText?.(text, false)); vxDict.onFinal?.(({ text }) => vxCur.onText?.(text, true)); vxDict.onState?.(({ state }) => { if (state === 'idle' && vxOn) { vxOn = false; const e = vxCur.onEnd; e?.(); } }); } }
-  if (!vxDict) return toast('Voice input needs the Claude app (dictation). Your keyboard’s 🎤 works too.');
+  if (!vxDict && !vxReady && window.claude?.use) await vxPrep();
+  if (!vxDict) { vxCur = {}; return toast('Listening isn’t available here (it works in Chrome or Edge on a computer and the Claude desktop app). Use your keyboard’s mic instead.'); }
   try { await vxDict.start(); vxOn = true; } catch (e) { toast(e?.code === 'not_granted' ? 'Allow Dictation for this page to talk to the Hub' : 'Voice isn’t available right now'); }
 }
-const vxCan = () => ({ listen: !!window.claude?.use, speak: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined' });
+const vxCan = () => ({ listen: vxReady ? !!vxDict : !!window.claude?.use, speak: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined' });
 function vxSpeak(text) { if (!vxCan().speak) return toast('Read-aloud isn’t available on this device'); try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text).replace(/[•\-–]\s/g, '').slice(0, 1200)); u.rate = 1.03; speechSynthesis.speak(u); } catch { toast('Read-aloud isn’t available on this device'); } }
 { const _o = h4KOpen; h4KOpen = function () { _o(); hubSafe(() => { const q = document.querySelector('.h4-k-q'); if (q && !q.querySelector('.vx-mic')) q.querySelector('kbd')?.insertAdjacentHTML('beforebegin', '<button type="button" class="vx-mic" data-vx="mic" aria-label="Speak a command">🎙</button>'); }); }; }
 { const _b = hxBrief; hxBrief = function (free) { const h = _b(free); return vxCan().speak ? h.replace('<div class="hx-bact">', '<div class="hx-bact"><button type="button" class="btn sm ghost" data-vx="read">🔊 Read aloud</button>') : h; }; }

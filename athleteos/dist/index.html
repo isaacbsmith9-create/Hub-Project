@@ -17351,14 +17351,19 @@ document.addEventListener('click', (e) => {
 // Input: the artifact's dictation capability (real, same one Tell the Hub uses). Output: the browser's speech synthesis
 // when the device offers it. Window.Ecosystem.voice = { listen, speak, can } is the integration point.
 let vxDict = null, vxOn = false, vxCur = {};
+let vxReady = false;
+// resolve dictation once at load so start() can run straight from a tap (the runtime requires it)
+async function vxPrep() { if (vxReady) return vxDict; try { vxDict = window.claude?.use ? await claude.use('dictation') : null; } catch { vxDict = null; } vxReady = true;
+  if (vxDict) { vxDict.onPartial?.(({ text }) => vxOn && vxCur.onText?.(text, false)); vxDict.onFinal?.(({ text }) => vxCur.onText?.(text, true)); vxDict.onState?.(({ state }) => { if (state === 'idle' && vxOn) { vxOn = false; const e = vxCur.onEnd; e?.(); } }); } return vxDict; }
+setTimeout(() => { vxPrep().then(() => hubSafe(() => { if (typeof dm !== 'undefined' && dm.on) dm_draw(); })); }, 600);
 async function vxListen(onText, onEnd) {
   if (vxOn) { vxCur = {}; try { await vxDict?.stop(); } catch {} vxOn = false; onEnd?.(); return; }
   vxCur = { onText, onEnd };
-  if (!vxDict && window.claude?.use) { try { vxDict = await claude.use('dictation'); } catch { vxDict = null; } if (vxDict) { vxDict.onPartial?.(({ text }) => vxOn && vxCur.onText?.(text, false)); vxDict.onFinal?.(({ text }) => vxCur.onText?.(text, true)); vxDict.onState?.(({ state }) => { if (state === 'idle' && vxOn) { vxOn = false; const e = vxCur.onEnd; e?.(); } }); } }
-  if (!vxDict) return toast('Voice input needs the Claude app (dictation). Your keyboard’s 🎤 works too.');
+  if (!vxDict && !vxReady && window.claude?.use) await vxPrep();
+  if (!vxDict) { vxCur = {}; return toast('Listening isn’t available here (it works in Chrome or Edge on a computer and the Claude desktop app). Use your keyboard’s mic instead.'); }
   try { await vxDict.start(); vxOn = true; } catch (e) { toast(e?.code === 'not_granted' ? 'Allow Dictation for this page to talk to the Hub' : 'Voice isn’t available right now'); }
 }
-const vxCan = () => ({ listen: !!window.claude?.use, speak: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined' });
+const vxCan = () => ({ listen: vxReady ? !!vxDict : !!window.claude?.use, speak: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined' });
 function vxSpeak(text) { if (!vxCan().speak) return toast('Read-aloud isn’t available on this device'); try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text).replace(/[•\-–]\s/g, '').slice(0, 1200)); u.rate = 1.03; speechSynthesis.speak(u); } catch { toast('Read-aloud isn’t available on this device'); } }
 { const _o = h4KOpen; h4KOpen = function () { _o(); hubSafe(() => { const q = document.querySelector('.h4-k-q'); if (q && !q.querySelector('.vx-mic')) q.querySelector('kbd')?.insertAdjacentHTML('beforebegin', '<button type="button" class="vx-mic" data-vx="mic" aria-label="Speak a command">🎙</button>'); }); }; }
 { const _b = hxBrief; hxBrief = function (free) { const h = _b(free); return vxCan().speak ? h.replace('<div class="hx-bact">', '<div class="hx-bact"><button type="button" class="btn sm ghost" data-vx="read">🔊 Read aloud</button>') : h; }; }
@@ -23664,12 +23669,12 @@ let dm = { on: false, who: 'jarvis', st: 'idle', live: '', reply: '', q: '', idl
 const dm_dirs = () => (hubSafe(() => Ecosystem.dirx.live(), []) || []).filter((d) => d.status !== 'paused' && d.status !== 'archived');
 const dm_name = () => (dm.who === 'jarvis' ? 'JARVIS' : dm_dirs().find((d) => d.id === dm.who)?.name || 'JARVIS');
 function dm_draw() { let el = document.getElementById('dm'); if (!dm.on) { el?.remove(); return; } if (!el) { el = document.createElement('div'); el.id = 'dm'; document.body.appendChild(el); }
-  const D = dm_dirs(), lbl = { idle: 'Tap the orb to talk', listening: 'Listening…', thinking: 'Thinking…', speaking: 'Talking…' }[dm.st];
+  const D = dm_dirs(), lbl = { idle: vxCan().listen ? 'Tap the orb to talk' : 'Type or use the keyboard mic', listening: 'Listening…', thinking: 'Thinking…', speaking: 'Talking…' }[dm.st];
   el.innerHTML = `<div class="dm-in"><div class="dm-top"><select id="dm-who" aria-label="Talk to"><option value="jarvis"${dm.who === 'jarvis' ? ' selected' : ''}>JARVIS</option>${D.map((d) => `<option value="${esc(d.id)}"${dm.who === d.id ? ' selected' : ''}>${esc(d.name)}</option>`).join('')}</select><button type="button" class="dm-x" data-dm="end">End</button></div>
     <button type="button" class="dm-orb ${dm.st}" data-dm="${dm.st === 'listening' ? 'stop' : 'talk'}" aria-label="${lbl}"><i></i><i></i></button>
     <p class="dm-st">${lbl}</p><p class="dm-live">${esc(dm.st === 'listening' ? dm.live : dm.q)}</p>${dm.reply ? `<p class="dm-rep">${esc(dm.reply)}</p>` : ''}
     <p class="dm-tip">Talking to <b>${esc(dm_name())}</b>. Say “switch to the Strength Director” or “talk to JARVIS” to change, and “end drive mode” to stop. Keep your eyes on the road: everything is spoken, so you never need to look at the screen.</p>
-    ${vxCan().listen ? '' : '<p class="dm-warn">Listening needs the Claude app (dictation). On this device you can type below and still hear answers.</p><form id="dm-f"><input id="dm-q" placeholder="Type to talk" autocomplete="off"><button class="btn sm">Send</button></form>'}</div>`; }
+    ${vxCan().listen ? '' : '<p class="dm-warn">Hands-free listening isn’t available in the Claude phone app yet (it works in Chrome or Edge on a computer and the Claude desktop app). Tap the box and use your keyboard’s 🎤: answers are still spoken out loud. Only do this when you’re parked.</p><form id="dm-f"><input id="dm-q" placeholder="Tap, then use the keyboard 🎤" autocomplete="off" enterkeyhint="send"><button class="btn sm">Send</button></form>'}</div>`; }
 function dm_speak(t, then) { dm.reply = t; dm.st = 'speaking'; dm_draw(); if (!vxCan().speak) { dm.st = 'idle'; dm_draw(); return setTimeout(() => then?.(), 400); }
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/[*#_`•]/g, '').slice(0, 1200)); u.rate = 1.02; u.onend = () => { if (dm.on) then?.(); }; u.onerror = () => { if (dm.on) then?.(); }; speechSynthesis.speak(u); } catch { then?.(); } }
 function dm_listen() { if (!dm.on || dm.st === 'listening') return; if (!vxCan().listen) { dm.st = 'idle'; return dm_draw(); } dm.live = ''; dm.st = 'listening'; dm_draw(); try { speechSynthesis.cancel(); } catch {}
@@ -23692,9 +23697,9 @@ async function dm_jarvis(q) { const t = q.replace(/^(?:hey |ok |okay )?jarvis[,:
 async function dm_open(who) { dm = { ...dm, on: true, who: who || dm.who || 'jarvis', st: 'idle', reply: '', q: '', live: '' }; hubSafe(() => vjClose()); dm_draw();
   try { dm.lock = await navigator.wakeLock?.request('screen'); } catch {} dm_speak(`${dm_name()} here. I'm listening.`, dm_listen); }
 function dm_end() { dm.on = false; try { speechSynthesis.cancel(); } catch {} if (vxOn) hubSafe(() => vxListen()); try { dm.lock?.release(); } catch {} dm.lock = null; dm_draw(); }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-dm]'); if (!b) return; const k = b.dataset.dm; if (k === 'open') return dm_open(b.dataset.who); if (k === 'end') { try { speechSynthesis.cancel(); } catch {} return dm_end(); } if (k === 'talk') { try { speechSynthesis.cancel(); } catch {} return dm_listen(); } if (k === 'stop') { if (vxOn) hubSafe(() => vxListen()); if (dm.live.trim()) dm_got(dm.live); else { dm.st = 'idle'; dm_draw(); } } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-dm]'); if (!b) return; const k = b.dataset.dm; if (k === 'open') return dm_open(b.dataset.who); if (k === 'end') { try { speechSynthesis.cancel(); } catch {} return dm_end(); } if (k === 'talk') { try { speechSynthesis.cancel(); } catch {} if (!vxCan().listen) return document.getElementById('dm-q')?.focus(); return dm_listen(); } if (k === 'stop') { if (vxOn) hubSafe(() => vxListen()); if (dm.live.trim()) dm_got(dm.live); else { dm.st = 'idle'; dm_draw(); } } });
 document.addEventListener('change', (e) => { if (e.target.id !== 'dm-who') return; dm.who = e.target.value; dm_speak(`${dm_name()} here.`, dm_listen); });
-document.addEventListener('submit', (e) => { if (e.target.id !== 'dm-f') return; e.preventDefault(); const v = document.getElementById('dm-q').value.trim(); if (v) dm_got(v); });
+document.addEventListener('submit', (e) => { if (e.target.id !== 'dm-f') return; e.preventDefault(); const i = document.getElementById('dm-q'), v = i.value.trim(); i.value = ''; i.blur(); if (v) dm_got(v); });
 // entry points: JARVIS voice panel, JARVIS page, Directors HQ, Home, and by voice
 { const _d = vjDraw; vjDraw = function () { _d(); hubSafe(() => { const h = document.querySelector('#vj .vj-hd'); if (h && !h.querySelector('[data-dm]')) h.insertAdjacentHTML('beforeend', '<button type="button" class="btn sm dm-go" data-dm="open" data-who="jarvis">Drive mode</button>'); }); }; }
 const dm_card = (who, title, sub) => `<section class="dm-card"><div><b>${esc(title)}</b><small>${esc(sub)}</small></div><button type="button" class="btn dm-go" data-dm="open" data-who="${esc(who)}">Start talking</button></section>`;
