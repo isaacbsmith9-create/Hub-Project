@@ -63,7 +63,7 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-gt
   const catOn = cur === a.id + 'c' ? gt_path.path[0] : gt_catOf(a.id, cur)?.id;
   nav.innerHTML = `<button type="button" class="${cur === a.id + 'd' ? 'on' : ''}" data-h3go="${a.id}d">Overview</button>` + gt_tree(a.id).map((n) => `<button type="button" class="${n.id === catOn && cur !== a.id + 'd' ? 'on' : ''}" data-gtgo="${a.id}|${n.id}">${esc(n.n)}</button>`).join('');
   // on a page: a slim breadcrumb back to its category
-  const vb = document.querySelector('#view-hub #vbody'), cat = gt_catOf(a.id, cur); if (cat && vb && !vb.querySelector('.gt-crumb')) vb.querySelector('.ap-h')?.insertAdjacentHTML('afterend', `<nav class="gt-crumb slim" style="--c:${a.color}"><button type="button" data-h3go="${a.id}d">${esc(a.name)}</button><span>›</span><button type="button" data-gtgo="${a.id}|${cat.id}">${esc(cat.n)}</button><span>›</span><b>${esc(gt_lbl(cur))}</b></nav>`); }); }; }
+  const vb = document.querySelector('#view-hub #vbody'), cat = gt_catOf(a.id, cur); if (cat && vb && !vb.querySelector('.gt-crumb')) vb.querySelector('.ap-h')?.insertAdjacentHTML('afterend', `<nav class="gt-crumb slim" style="--c:${a.color}"><button type="button" data-h3go="${a.id}d">${esc(a.name)}</button><span>›</span>${cat.n === gt_lbl(cur) ? `<b>${esc(cat.n)}</b>` : `<button type="button" data-gtgo="${a.id}|${cat.id}">${esc(cat.n)}</button><span>›</span><b>${esc(gt_lbl(cur))}</b>`}</nav>`); }); }; }
 
 // ---------- Drive mode: a hands-free conversation with JARVIS or any Director ----------
 let dm = { on: false, who: 'jarvis', st: 'idle', live: '', reply: '', q: '', idle: 0, lock: null, hist: [] };
