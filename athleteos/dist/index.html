@@ -4157,6 +4157,10 @@ html.h3:not(.ap-home) #view-hub .hub-head :is(small, .eyebrow, .kicker) { color:
 .h3 .dm-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 20px; border: 1px solid rgba(108,124,255,.4); background: radial-gradient(120% 140% at 0% 0%, rgba(108,124,255,.25), transparent 60%), #13131a; box-shadow: 0 14px 34px -22px #6c7cff; } .h3 .dm-card > div { display: grid; gap: 2px; min-width: 0; } .h3 .dm-card b { font-size: 16px; } .h3 .dm-card small { color: #b6b3c4; font-size: 12.5px; }
 .dm-go, .h3 #view-hub .btn.dm-go { background: #6c7cff !important; color: #fff !important; border: 0 !important; flex: none; } .vj-hd .dm-go { margin-left: auto; margin-right: 8px; }
 .h3 .gt-grid.three > :first-child { min-height: 0; grid-template-columns: auto 1fr; column-gap: 14px; } .h3 .gt-grid.three > :first-child .gt-ic { grid-row: 1 / 4; margin: 0; align-self: center; } @media (min-width: 900px) { .h3 .gt-grid.three > :first-child { display: grid; grid-template-columns: none; } .h3 .gt-grid.three > :first-child .gt-ic { grid-row: auto; margin-bottom: 10px; } }
+.h3 .ga-all { display: grid; gap: 12px; } .h3 .ga-g small { display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.h3 .ga-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.h3 .ga-a { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 6px; padding: 12px 6px; border-radius: 16px; text-align: center; background: #151413; border: 1px solid color-mix(in srgb, var(--c) 25%, transparent); min-width: 0; }
+.h3 .ga-a:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); } .h3 .ga-a .gr-ai { width: 44px; height: 44px; margin: 0; } .h3 .ga-a b { font-size: 12px; font-weight: 500; color: #e8e3da; line-height: 1.25; }
 
 </style>
 <div class="wrap">
@@ -23695,6 +23699,10 @@ document.addEventListener('submit', (e) => { if (e.target.id !== 'dm-f') return;
 const dm_card = (who, title, sub) => `<section class="dm-card"><div><b>${esc(title)}</b><small>${esc(sub)}</small></div><button type="button" class="btn dm-go" data-dm="open" data-who="${esc(who)}">Start talking</button></section>`;
 for (const p of ['aicoach', 'directors']) { const _p = HUB[p]; if (!_p) continue; HUB[p] = (el, ...a) => { _p(el, ...a); hubSafe(() => { const at = el.querySelector('.ap-h') || null; const html = p === 'directors' ? dm_card(dm_dirs()[0]?.id || 'jarvis', 'Talk to your Directors', 'Hands-free voice conversation. Pick any Director, switch by voice.') : dm_card('jarvis', 'Drive mode', 'Talk to JARVIS hands-free. It answers out loud and keeps listening.'); if (at) at.insertAdjacentHTML('afterend', html); else el.insertAdjacentHTML('afterbegin', html); }); }; }
 hubSafe(() => { VJ_INTENTS.unshift([/\b(drive mode|driving mode|let'?s talk|conversation mode)\b/i, () => { setTimeout(() => dm_open('jarvis'), 600); return { reply: 'Starting drive mode.' }; }]); });
+// Apps page: every original app by name (they live inside the 6 groups; nothing was removed)
+{ const _l = HUB.applib; HUB.applib = (el) => { _l(el); hubSafe(() => { const P = HubApps.all().filter((x) => x.kind === 'part' && x.group && hubAppOn(x.group)); if (!P.length) return;
+  const byG = GR_DEF.map((g) => [g, P.filter((x) => x.group === g.id)]).filter(([, L]) => L.length);
+  el.querySelector('.gr-lib')?.insertAdjacentHTML('afterend', `<section class="card ga-all"><h3>All your apps</h3><p class="small muted">Everything you built is still here. Each app now lives inside one of the 6 groups above. Tap one to jump straight to it.</p>${byG.map(([g, L]) => `<div class="ga-g"><small style="color:${g.color}">${esc(g.name)}</small><div class="ga-row">${L.map((a) => `<button type="button" class="ga-a" style="--c:${a.color || g.color}" data-app-open="${a.id}"><span class="gr-ai">${apIco(a.icon)}</span><b>${esc(a.name)}</b></button>`).join('')}</div></div>`).join('')}</section>`); }); }; }
 
 // ---- main.js ----
 // ===================== boot =====================
