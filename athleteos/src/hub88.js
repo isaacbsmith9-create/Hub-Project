@@ -51,3 +51,8 @@ document.addEventListener('click', (e) => { const t = ql_t();
 document.addEventListener('change', (e) => { if (e.target.matches('[data-qlwt]')) ql_wo.type = e.target.value; if (e.target.matches('[data-qlwm]')) ql_wo.mins = +e.target.value; });
 // on Home, right under the morning / night / day card
 { const _h = HUB.home; HUB.home = (el) => { _h(el); hubSafe(() => { const at = el.querySelector('.dy-am, .dy-pm') || el.querySelector('.dy-tl'); const html = ql_card(); if (at) at.insertAdjacentHTML('afterend', html); else el.insertAdjacentHTML('afterbegin', html); }); }; }
+// The gold + at the top of every page opens Quick log (capture is one tap away inside it)
+{ const _mp = miPlusOpen; miPlusOpen = function (btn) { if (window.APP_MODE !== 'hub') return _mp(btn); openSheet('Quick log', `<div class="ql-sheet">${ql_card()}</div><button type="button" class="linkish" data-qlcap style="margin-top:10px">Capture a note or task instead →</button>`); }; }
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-qlcap]')) return; hubSafe(closeSheet); setTimeout(() => hubSafe(() => cqSheet()), 50); });
+// refresh the sheet's contents after a log so counts update without closing it
+{ const _r = refresh; refresh = function () { _r(); hubSafe(() => { const s = document.querySelector('.ql-sheet'); if (s) s.innerHTML = ql_card(); }); }; }
