@@ -23257,6 +23257,13 @@ hubSafe(() => Ecosystem.dirx.wrapData((o, cats) => { o = o || { today: todayIso(
   } catch (e) {} return o; }));
 setTimeout(() => hubSafe(dirSeed), 3000);
 
+// ---------- Basketball Development Center: in-Hub app (embeds bdc.html) ----------
+hubSafe(() => {
+  HubApps.register({ id: 'bdc', name: 'Basketball Development Center', icon: 'goals', color: '#e0b44c', home: 'bdc', version: '1.0', tabs: ['bdc'], pages: ['bdc'], owns: ['hub-bdc'], reads: [], directors: [], events: [], desc: 'Personal basketball development: training philosophy, workout builder, drill library, programs, weekly planner and analytics.' });
+  Object.assign(HAPP_LBL, { bdc: 'Basketball' });
+  HUB.bdc = (el) => { el.innerHTML = '<iframe title="Basketball Development Center" src="bdc.html" style="display:block;width:100%;height:calc(100vh - 160px);min-height:620px;border:0;border-radius:16px;background:var(--bg)"></iframe>'; };
+});
+
 // ---------- register the 4 applications, move existing pages (no duplicates) ----------
 function apMove(page, to) { for (const a of HubApps.all()) if (a.id !== to) { a.pages = a.pages.filter((p) => p !== page); a.tabs = a.tabs.filter((p) => p !== page); } const T = HubApps.get(to); if (!T.pages.includes(page)) T.pages.push(page); }
 hubSafe(() => {
@@ -23443,7 +23450,7 @@ hubSafe(() => { const _t = toast; toast = function (m, ...a) { return _t(typeof 
 // ===== hub84: 6 groups instead of 17 apps; every group opens to a dashboard =====
 // Nothing is deleted: the old apps stay registered as parts (their pages, full apps and data are unchanged); the groups own the pages now.
 const GR_DEF = [
-  { id: 'gbb', name: 'Basketball', icon: 'btc', color: '#ff8a3d', parts: ['btc', 'iq'], tabs: ['shoot', 'gameday', 'gamelab', 'iqhub'], desc: 'Shooting, games, season, Game Day and the IQ Lab.' },
+  { id: 'gbb', name: 'Basketball', icon: 'btc', color: '#ff8a3d', parts: ['btc', 'iq', 'bdc'], tabs: ['shoot', 'bdc', 'gameday', 'iqhub'], desc: 'Shooting, development programs, games, season, Game Day and the IQ Lab.' },
   { id: 'gbody', name: 'Body', icon: 'recovery', color: '#4da3ff', parts: ['recovery', 'athlete', 'macro'], tabs: ['recov', 'workouts', 'lift', 'fuel'], desc: 'Recovery, sleep, strain, workouts, strength and food.' },
   { id: 'gschool', name: 'School & Learning', icon: 'student', color: '#8b7bff', parts: ['student', 'learn', 'brain'], tabs: ['frstudent', 'univ', 'lpath', 'kreview'], desc: 'Classes and grades, Personal University, learning paths, reviews and your Second Brain.' },
   { id: 'glife', name: 'Life', icon: 'life', color: '#f2b33d', parts: ['life', 'time', 'mind', 'y365'], tabs: ['today', 'planner', 'tasks', 'tdash'], desc: 'Your day, calendar, tasks, time, focus, check-ins and 365.' },
@@ -23452,13 +23459,14 @@ const GR_DEF = [
 ];
 const grOf = (oldId) => GR_DEF.find((g) => g.parts.includes(oldId));
 const grSecs = (g) => g.parts.map((p) => HubApps.get(p)).filter(Boolean).map((a) => [a.name, (a.__pages || a.pages).filter((x) => SUBS.hub.some((s) => s[0] === x))]).filter(([, P]) => P.length);
+if (!SUBS.hub.some((x) => x[0] === 'bdc')) SUBS.hub.push(['bdc', 'Development']);
 hubSafe(() => { for (const g of GR_DEF) { const P = []; for (const id of g.parts) { const a = HubApps.get(id); if (!a) continue; a.__pages = a.__pages || [...a.pages]; for (const p of a.__pages) if (!P.includes(p)) P.push(p); }
     const dash = g.id + 'd'; HubApps.register({ id: g.id, kind: 'app', name: g.name, icon: g.icon, color: g.color, home: dash, version: '3.0', desc: g.desc, tabs: [dash, ...g.tabs.filter((x) => P.includes(x))], pages: [dash, ...P],
       owns: g.parts.flatMap((id) => HubApps.get(id)?.owns || []), reads: [...new Set(g.parts.flatMap((id) => HubApps.get(id)?.reads || []))], directors: [...new Set(g.parts.flatMap((id) => HubApps.get(id)?.directors || []))], events: g.parts.flatMap((id) => HubApps.get(id)?.events || []) });
     for (const id of g.parts) { const a = HubApps.get(id); if (a) { a.kind = 'part'; a.pages = []; a.group = g.id; } } HAPP_LBL[dash] = 'Overview'; AP_SHORT[g.id] = g.name.split(' ')[0]; }
   // groups first in the list so page → app lookups land on them
   HubApps.list.sort((a, b) => (a.kind === 'system' ? 0 : a.kind === 'app' ? 1 : 2) - (b.kind === 'system' ? 0 : b.kind === 'app' ? 1 : 2));
-  Object.assign(HAPP_LBL, { friq: 'Full IQ Lab', frbtc: 'Full Training Center', frmacro: 'Full MacroLens', frathlete: 'Full Athlete OS', frrecovery: 'Full Recovery Lens', frlife: 'Gameplan', frstudent: 'Classes', iqhub: 'IQ Lab', shoot: 'Shooting', recov: 'Recovery', workouts: 'Workouts', lift: 'Strength', fuel: 'Food', today: 'Today', tdash: 'Time', money: 'Money', projects: 'Projects' });
+  Object.assign(HAPP_LBL, { bdc: 'Development', friq: 'Full IQ Lab', frbtc: 'Full Training Center', frmacro: 'Full MacroLens', frathlete: 'Full Athlete OS', frrecovery: 'Full Recovery Lens', frlife: 'Gameplan', frstudent: 'Classes', iqhub: 'IQ Lab', shoot: 'Shooting', recov: 'Recovery', workouts: 'Workouts', lift: 'Strength', fuel: 'Food', today: 'Today', tdash: 'Time', money: 'Money', projects: 'Projects' });
   hubSyncApps(); });
 // opening an old app (voice, links, saved shortcuts) opens its group on that app's page
 { const _o = happOpen; happOpen = function (k) { const a = HubApps.get(k); if (a?.kind === 'part' && a.group) { const g = HubApps.get(a.group); happOn = g.id; return go('hub', (a.__pages || [])[0] && g.pages.includes(a.home) ? a.home : g.home); } if (GR_DEF.some((g) => g.id === k)) { happOn = k; return go('hub', k + 'd'); } return _o(k); }; }

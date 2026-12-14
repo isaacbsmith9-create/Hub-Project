@@ -143,6 +143,13 @@ hubSafe(() => Ecosystem.dirx.wrapData((o, cats) => { o = o || { today: todayIso(
   } catch (e) {} return o; }));
 setTimeout(() => hubSafe(dirSeed), 3000);
 
+// ---------- Basketball Development Center: in-Hub app (embeds bdc.html) ----------
+hubSafe(() => {
+  HubApps.register({ id: 'bdc', name: 'Basketball Development Center', icon: 'goals', color: '#e0b44c', home: 'bdc', version: '1.0', tabs: ['bdc'], pages: ['bdc'], owns: ['hub-bdc'], reads: [], directors: [], events: [], desc: 'Personal basketball development: training philosophy, workout builder, drill library, programs, weekly planner and analytics.' });
+  Object.assign(HAPP_LBL, { bdc: 'Basketball' });
+  HUB.bdc = (el) => { el.innerHTML = '<iframe title="Basketball Development Center" src="bdc.html" style="display:block;width:100%;height:calc(100vh - 160px);min-height:620px;border:0;border-radius:16px;background:var(--bg)"></iframe>'; };
+});
+
 // ---------- register the 4 applications, move existing pages (no duplicates) ----------
 function apMove(page, to) { for (const a of HubApps.all()) if (a.id !== to) { a.pages = a.pages.filter((p) => p !== page); a.tabs = a.tabs.filter((p) => p !== page); } const T = HubApps.get(to); if (!T.pages.includes(page)) T.pages.push(page); }
 hubSafe(() => {
