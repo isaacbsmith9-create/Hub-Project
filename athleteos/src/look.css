@@ -3635,3 +3635,7 @@ html.h3:not(.ap-home) #view-hub .hub-head :is(.hub-sum, p) { display: none !impo
 .h3 .pc .ql-hab.on { background: rgba(255,138,61,.2); border-color: rgba(255,138,61,.6); } .h3 .pc .ql-hab.on i { background: #ff8a3d; border-color: #ff8a3d; color: #1a0c03; }
 .h3 #view-hub .pc .pc-n { width: 100% !important; box-sizing: border-box; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14) !important; background: #100e0c !important; color: #fff; }
 .h3 .pc-a { display: flex; flex-wrap: wrap; gap: 8px; } .h3 #view-hub .pc .btn.pc-ok { background: #ff8a3d !important; color: #1a0c03 !important; border: 0 !important; font-weight: 700; }
+/* ===== hub93: team program ===== */
+.h3 .tp-w { display: grid; gap: 10px; } .h3 .tp-sp { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.h3 .tp-tag { align-self: start; text-align: center; padding: 5px 0; border-radius: 8px; font-size: 12px; font-weight: 700; background: #1f3a8a; color: #fff; } .h3 .tp-ex { display: grid; padding: 3px 0; } .h3 .tp-ex b { font-size: 15px; } .h3 .tp-ex small { color: var(--muted); font-size: 12.5px; } .h3 .tp-ex small b { color: #ffb3c1; font-size: 12.5px; }
+.h3 #view-hub .btn.tp-go { background: #ff4d6d !important; color: #1a0509 !important; border: 0 !important; justify-self: start; font-weight: 700; }
