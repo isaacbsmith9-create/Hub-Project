@@ -42,6 +42,8 @@ writeFileSync(join(out, 'index.html'), SKELETON + pageDm.replace('<title>Athlete
 let ml = vendor('macrolens.html');
 // Workouts logged by voice / the Hub's Log sheet have no kcal estimate: show 0 instead of crashing the day view.
 ml = swap(ml, '${x.kcal.toLocaleString()} kcal', '${(x.kcal || 0).toLocaleString()} kcal', 'MacroLens kcal guard');
+ml = swap(ml, 'const srv = e.servings === 1 ? e.serving : `${e.servings} × ${e.serving}`;', 'const srv = e.serving ? (e.servings === 1 ? e.serving : `${e.servings} × ${e.serving}`) : (e.servings && e.servings !== 1 ? `${e.servings}×` : \'\');', 'MacroLens missing serving');
+ml = swap(ml, '<div class="entry-sub">${esc(srv)} · P ${n.protein}', '<div class="entry-sub">${srv ? esc(srv) + \' · \' : \'\'}P ${n.protein}', 'MacroLens serving dot');
 ml = swap(ml, '<div class="brand">Macro<i>Lens</i></div>', '<div class="brand" id="suite-host"><span class="suite-fallback">Macro<i>Lens</i></span></div>', 'MacroLens brand');
 ml = beforeLastScript(ml, `<style>${SUITE_CSS}
 @media (max-width: 430px) { #suite-host .suite-mark { display: none; } #suite-host .suite-btn { gap: 4px; font-size: 17px; } }</style>
@@ -115,7 +117,7 @@ window.addEventListener('pagehide', () => { try { if (pending.size) flush(); } c
   if (v === 'coach' && g && typeof setCoachGroup === 'function') setCoachGroup(g);
 })();
 </script>`);
-writeFileSync(join(out, 'macrolens.html'), SKELETON + firstScript(ml) + HUB_SKIN + '\n</body></html>\n');
+writeFileSync(join(out, 'macrolens.html'), SKELETON + firstScript(ml) + HUB_SKIN + '<style>\n' + src('suite/ml-plus.css') + '\n</style>\n<script>\n' + src('suite/ml-plus.js') + '\n</script>\n' + '\n</body></html>\n');
 
 // ---------- Gameplan (shares this artifact's storage: keys "ml:gp-…", docs "gp-…"; restyled with the suite look) ----------
 let gp = vendor('gameplan.html');
