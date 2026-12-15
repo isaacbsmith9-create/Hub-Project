@@ -4091,3 +4091,10 @@ html.h3 #view-hub .cm-tools > .btn.cm-send, .cm-tools > .btn.cm-send { margin-le
 .h3 .sc-ring b i{display:block;font:600 9px/1.1 var(--fb);font-style:normal;color:var(--muted,#9aa0a6);text-transform:none;letter-spacing:0;margin-top:3px}
 .h3 .sc-kp b{font-size:15px}
 .h3 .sc-c .j-ck{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:14px}
+/* JARVIS command engine */
+.h3 .cm.c.jx-local>div:first-child{border-left:3px solid #3fd69b}
+.h3 .jx-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.h3 .jx-b{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;font:600 13px var(--fb);border:1px solid rgba(108,124,255,.5);background:rgba(108,124,255,.12);color:#c7ccff;min-height:22px}
+.h3 .jx-b:hover{background:rgba(108,124,255,.22)}
+.h3 .jx-mic{flex:none;padding-inline:12px!important}
+.h3 .cm:has(.jx-acts){flex-wrap:wrap}.h3 .cm .jx-acts{flex:1 0 100%;margin:4px 0 0}.h3 .cm.c .jx-acts{justify-content:flex-start}

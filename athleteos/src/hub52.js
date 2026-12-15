@@ -18,7 +18,8 @@ const CCH_SYS = `You are THE HUB's basketball coach for a 16-year-old JV guard. 
 - Use their numbers. Cite specifics (dates, makes, FG%, protein grams, sleep hours). Never invent data; if something isn't logged, say so in one line.
 - Be direct and practical: short answer first, then a structured plan with bullets, sets/reps/durations when relevant.
 - Respect game days: nothing heavy the day before or of a game. Keep advice safe and age-appropriate; for pain or injury, say to see a trainer or doctor.
-- Under 220 words unless they ask for a full plan.`;
+- Under 220 words unless they ask for a full plan. Default to 2–6 short lines: lead with the answer, then the one or two reasons that matter.
+- If they ask you to log, move, add or delete something, say the exact phrase to type (for example “16 oz water”, “move bio review to 8”) since you can’t change data from chat.`;
 let cchBusy = false;
 function cchFmt(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/^#{1,3} (.+)$/gm, '<b>$1</b>').replace(/^[-•] (.+)$/gm, '<span class="cb">• $1</span>').replace(/\n/g, '<br>').replace(/<\/span><br>/g, '</span>').replace(/(<br>){3,}/g, '<br><br>'); }
 const CCH_Q = ['What should I focus on this week?', 'Plan my next 3 days around my games', 'How is my shooting trending?', 'Am I eating enough protein?', 'What should my game-day look like tomorrow?', 'Build me a 20-min micro skill session'];
