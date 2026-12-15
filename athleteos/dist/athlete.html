@@ -27078,6 +27078,10 @@ hubSafe(() => { const _c = cchCtx; cchCtx = function () { const o = _c(); hubSaf
 hubSafe(() => { const g = HubApps.get('gbody'); if (g && !g.pages.includes('energy')) g.pages.push('energy'); GR_TREE.gbody = [...(GR_TREE.gbody || []).filter((n) => n.id !== 'energy'), { id: 'energy', n: 'Energy check-ins', ic: 'checkin', c: '#f2b33d', k: ['energy'], s: () => { const E = en_day(todayIso()), n = EN_SLOTS.filter(([k]) => E[k]?.v).length; return `${n}/3 today · ${en_insights().days} days logged`; } }]; hubSyncApps(); });
 // report card gets an energy line (info, not graded)
 hubSafe(() => { const _b = rc_build; rc_build = function (mon) { const C = _b(mon); hubSafe(() => { const L = rc_days(mon).flatMap((d) => EN_SLOTS.map(([k]) => en_day(d)[k]?.v).filter(Boolean)); if (L.length >= 5) C.links = [`Avg energy ${rc_avg(L).toFixed(1)}/5 (${L.length} check-ins)`, ...(C.links || [])]; const W = rc_days(mon).filter((d) => waterOf(d)), hit = W.filter((d) => waterOf(d) >= hy_target(d).total * 0.9).length; if (W.length >= 3) C.links = [`Water goal hit ${hit}/${W.length} days`, ...(C.links || [])]; }); return C; }; });
+// One water goal everywhere: the Hub saves today's goal on the day (day.waterGoal) so MacroLens shows the same number.
+function hy_sync(t = todayIso()) { const H = hy_target(t), D = dayDoc(t, true), g = D.waterGoal; if (!g || g.oz !== H.total || g.extra !== H.extra) { D.waterGoal = { oz: H.total, base: H.base, extra: H.extra, mins: H.mins, at: Date.now() }; persist('day-' + t); } }
+hubSafe(() => { const _h = HUB.home; HUB.home = (el) => { hubSafe(() => hy_sync()); _h(el); }; });
+hubSafe(() => { const _a = addWater; addWater = function (oz) { hubSafe(() => hy_sync()); return _a(oz); }; });
 
 // ---- hub119.js ----
 // ===================== Weekly Big 3 · Mobility / prehab streak =====================
