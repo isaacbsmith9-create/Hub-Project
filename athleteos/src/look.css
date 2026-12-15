@@ -4018,3 +4018,14 @@ html.h3 #view-hub .cm-tools > .btn.cm-send, .cm-tools > .btn.cm-send { margin-le
 .h3 #view-hub .ab-o.ok[disabled] small{color:#9fe8c8!important}.h3 #view-hub .ab-o.no[disabled] small{color:#ffb3ab!important}
 .h3 #view-hub .ab-o.ok[disabled]{border-width:2px!important;box-shadow:0 0 0 1px rgba(63,214,155,.25),0 8px 24px -14px #3fd69b}.h3 #view-hub .ab-o.no[disabled]{border-width:2px!important}
 .h3 #view-hub .ab-o.ok i{background:#3fd69b!important;color:#05140d!important}.h3 #view-hub .ab-o.no i{background:#ff6b6b!important;color:#1a0505!important}
+/* AP Bio knowledge map */
+.h3 .ab-map h4{margin:14px 0 8px;font:800 12px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#9aa0a6)}
+.h3 .ab-kg{display:grid;gap:10px;margin-top:6px}.h3 .ab-kg>div{display:grid;gap:6px}.h3 .ab-kg b{font:800 12px var(--fb);letter-spacing:.04em}.h3 .ab-kg b.strong{color:#3fd69b}.h3 .ab-kg b.shaky{color:#f2b33d}.h3 .ab-kg b.weak{color:#ff7b72}.h3 .ab-kg b.new{color:var(--muted,#9aa0a6)}
+.h3 .ab-kg span{display:flex;flex-wrap:wrap;gap:6px}
+.h3 .ab-kc{all:unset;cursor:pointer;padding:6px 10px;border-radius:99px;font:600 13px var(--fb);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}.h3 .ab-kc em{font-style:normal;opacity:.75;font-size:12px}
+.h3 .ab-kc.strong{border-color:rgba(63,214,155,.45);background:rgba(63,214,155,.1)}.h3 .ab-kc.shaky{border-color:rgba(242,179,61,.45);background:rgba(242,179,61,.1)}.h3 .ab-kc.weak{border-color:rgba(255,123,114,.5);background:rgba(255,123,114,.1)}
+.h3 .ab-mis{list-style:none;margin:0;padding:0;display:grid;gap:8px}.h3 .ab-mis li{padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-left:3px solid #ff7b72}
+.h3 .ab-mis small{font:700 11px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:#ff9b93}.h3 .ab-mis b{display:block;font:600 14.5px/1.4 var(--fs);margin:3px 0 6px}
+.h3 .ab-mis p{display:grid;gap:3px;margin:0;font-size:13.5px;line-height:1.4}.h3 .ab-mis .no{color:#ff9b93}.h3 .ab-mis .why{color:var(--muted,#b5b9c0)}.h3 .ab-mis .ok{color:#3fd69b;font-weight:600}
+.h3 .ab-mis .ab-row{margin:8px 0 0}
+.h3 .ab-notes{margin-top:12px}.h3 .ab-notes summary{cursor:pointer;font-weight:700;font-size:14px}.h3 .ab-notes p{margin:6px 0 0;font-size:13.5px}.h3 .ab-notes b.g{color:#3fd69b}.h3 .ab-notes b.r{color:#ff7b72}
