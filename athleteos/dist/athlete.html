@@ -4334,6 +4334,25 @@ html.h3 #view-hub .cm-tools > .btn.cm-send, .cm-tools > .btn.cm-send { margin-le
 @media (prefers-reduced-motion: reduce) { .h3 #vbody.gx-in > *, .h3 .gx-b, .h3 .gx-bar > i, .h3 :is(.gr-ring, .rg, .rg-ring) svg circle, .h3 .gr-hero.gx-done { animation: none !important; } }
 .h3 .gx-art { inset: auto -8px -6px auto; width: 78%; height: 62%; opacity: .14; }
 .h3 .gx-tot { font-size: 14px; color: #bdb7ad; font-family: inherit; } .h3 .gx-tot b { font-size: 20px; color: var(--c); font-family: var(--f-num, inherit); font-variant-numeric: tabular-nums; }
+/* ===== hub97: Where my time went ===== */
+.h3 .tw-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .h3 .tw-nav b { font-size: 20px; } .h3 .tw-nav .ql-b { width: 44px; height: 44px; font-size: 22px; padding: 0; justify-content: center; } .h3 .tw-nav .ql-b[disabled] { opacity: .3; }
+.h3 .tw-top { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; }
+.h3 .tw-ring { position: relative; width: 140px; height: 140px; } .h3 .tw-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); } .h3 .tw-ring circle { fill: none; stroke-width: 14; animation: gx-draw .9s cubic-bezier(.2,.8,.2,1) both; } .h3 .tw-ring .tr { stroke: rgba(255,255,255,.06); animation: none; } .h3 .tw-ring .tw-gp { stroke-dasharray: none; opacity: .9; }
+.h3 .tw-ring > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .h3 .tw-ring b { font-size: 24px; font-family: var(--f-num, inherit); } .h3 .tw-ring small { font-size: 12px; color: var(--muted); max-width: 90px; }
+.h3 .tw-cats { display: grid; gap: 10px; min-width: 0; } .h3 .tw-cat { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; } .h3 .tw-cat span { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; } .h3 .tw-cat span i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; } .h3 .tw-cat b { font-size: 14px; font-family: var(--f-num, inherit); }
+.h3 .tw-cat em { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.06); overflow: hidden; } .h3 .tw-cat em i { display: block; height: 100%; background: var(--c); border-radius: 99px; animation: gx-fill .8s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
+.h3 .tw-span { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
+@media (max-width: 380px) { .h3 .tw-top { grid-template-columns: 1fr; justify-items: center; } .h3 .tw-cats { width: 100%; } }
+.h3 .tw-list { display: grid; gap: 6px; margin-top: 8px; }
+.h3 .tw-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 64px 6px 1fr; gap: 12px; align-items: start; width: 100%; } .h3 .tw-t { font-size: 13px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.h3 .tw-row > i { align-self: stretch; border-radius: 99px; background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 50%, transparent); }
+.h3 .tw-x { display: grid; gap: 2px; padding: 4px 0 8px; min-width: 0; } .h3 .tw-x b { font-size: 15px; font-weight: 600; } .h3 .tw-x small { font-size: 13px; color: var(--muted); }
+.h3 .tw-row.gap { cursor: pointer; } .h3 .tw-row.gap > i { background: repeating-linear-gradient(180deg, rgba(255,107,107,.7) 0 6px, transparent 6px 11px); box-shadow: none; } .h3 .tw-row.gap b { color: #ff9b9b; }
+.h3 .tw-cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 150px; margin: 10px 0; } .h3 .tw-col { all: unset; cursor: pointer; display: grid; grid-template-rows: 1fr auto; gap: 6px; justify-items: center; }
+.h3 .tw-stack { width: 100%; max-width: 28px; display: flex; flex-direction: column-reverse; gap: 2px; justify-content: flex-start; height: 100%; } .h3 .tw-stack i { display: block; border-radius: 4px; min-height: 2px; animation: gx-grow .6s cubic-bezier(.2,.8,.2,1) both; transform-origin: bottom; }
+.h3 .tw-col small { font-size: 12px; color: var(--muted); } .h3 .tw-col.on small { color: #fff; font-weight: 700; } .h3 .tw-col.on .tw-stack { outline: 2px solid rgba(255,255,255,.35); outline-offset: 3px; border-radius: 6px; }
+.h3 .tw-link { display: block; margin-top: 10px; color: #7dd3fc; }
+.h3 .tw-nav .ql-b { display: grid !important; place-items: center; width: 44px !important; min-width: 44px; height: 44px !important; padding: 0 !important; line-height: 1; }
 
 </style>
 <div class="wrap">
@@ -24545,6 +24564,38 @@ let gx_page = '';
 function gx_count(root) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; root.querySelectorAll('.gr-ring b, .sp-num, .mv-n, .gx-tot b, .gr-hb small, .rg-t b, .dy-k b').forEach((n) => { const node = [...n.childNodes].find((c) => c.nodeType === 3 && /\d/.test(c.textContent)); if (!node) return; const m = node.textContent.match(/^(\D*)(\d[\d,]*)(.*)$/s); if (!m) return; const to = +m[2].replace(/,/g, ''); if (!(to > 1) || to > 1e6) return;
   const t0 = performance.now(), dur = 650, fmt = (v) => (m[2].includes(',') ? v.toLocaleString('en-US') : String(v)); const step = (now) => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); node.textContent = m[1] + fmt(Math.round(to * e)) + m[3]; if (k < 1) requestAnimationFrame(step); }; node.textContent = m[1] + '0' + m[3]; requestAnimationFrame(step); }); }
 { const _r = render; render = function () { _r(); hubSafe(() => { gx_tiles(); const key = (window.APP_MODE || '') + '|' + (state?.view || '') + '|' + (hubSafe(h3Active, '') || ''); const body = document.querySelector('#view-hub #vbody') || document.body; if (key !== gx_page) { gx_page = key; body.classList.remove('gx-in'); void body.offsetWidth; body.classList.add('gx-in'); gx_count(body); } }); }; }
+
+// ---- hub97.js ----
+// ===== hub97: WHERE MY TIME WENT — a day as time blocks: a ring of hours by category, the timeline with gaps to name, and the week stacked by category =====
+// Built on dy_blocks (hub87): what was logged, what the calendar and planner had, and the gaps nobody named. Nothing here is estimated.
+let tw_day = null;
+const tw_sum = (t) => { const { W, end, B, gaps } = dy_blocks(t), by = {}; let lab = 0;
+  for (const b of B) { const m = Math.max(0, Math.min(end, b.end) - Math.max(W, b.st)); if (!m) continue; by[b.dom] = (by[b.dom] || 0) + m; lab += m; }
+  return { W, end, B, gaps, by, lab, gap: gaps.reduce((a, g) => a + g[1] - g[0], 0) }; };
+const tw_c = (k) => (k === 'gap' ? 'rgba(255,255,255,.14)' : TI_C[k] || '#6b7280'), tw_l = (k) => (k === 'gap' ? 'Not named yet' : TI_L[k] || k);
+function tw_ring(S) { const segs = [...Object.entries(S.by).sort((a, b) => b[1] - a[1]), ...(S.gap ? [['gap', S.gap]] : [])], tot = segs.reduce((a, s) => a + s[1], 0) || 1, R = 54, L = 2 * Math.PI * R; let off = 0;
+  const arcs = segs.map(([k, m]) => { const len = m / tot * L, gapLen = segs.length > 1 ? Math.min(3, len * 0.3) : 0, a = `<circle cx="64" cy="64" r="${R}" stroke="${tw_c(k)}" stroke-dasharray="${(len - gapLen).toFixed(2)} ${(L - len + gapLen).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"${k === 'gap' ? ' class="tw-gp"' : ''}/>`; off += len; return a; }).join('');
+  return `<div class="tw-ring"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="${R}" class="tr"/>${arcs}</svg><div><b>${dy_dur(S.lab)}</b><small>named of ${dy_dur(S.lab + S.gap)}</small></div></div>`; }
+function tw_rows(S, t) { const R = [...S.B.map((b) => ({ ...b, k: b.dom })), ...S.gaps.map((g) => ({ st: g[0], end: g[1], k: 'gap' }))].sort((a, b) => a.st - b.st);
+  return R.map((r) => { const m = Math.max(0, Math.min(S.end, r.end) - Math.max(S.W, r.st)); if (!m) return ''; const h = Math.round(Math.min(132, Math.max(48, m * 0.55)));
+    return r.k === 'gap' ? `<button type="button" class="tw-row gap" style="min-height:${h}px" data-dygap="${t}|${r.st}|${r.end}"><span class="tw-t">${esc(dy_hm(r.st))}</span><i></i><span class="tw-x"><b>${dy_dur(m)} not named</b><small>Tap to say what it was</small></span></button>`
+      : `<div class="tw-row" style="min-height:${h}px;--c:${tw_c(r.k)}"><span class="tw-t">${esc(dy_hm(r.st))}</span><i></i><span class="tw-x"><b>${esc(r.title || tw_l(r.k))}</b><small>${esc(tw_l(r.k))} · ${dy_dur(m)}${r.kind === 'planned' ? ' · planned' : ''}</small></span></div>`; }).join(''); }
+function tw_week(t) { const D = Array.from({ length: 7 }, (_, i) => shiftIso(t, i - 6)), S = D.map((d) => hubSafe(() => tw_sum(d), null)), max = Math.max(60, ...S.map((s) => (s ? s.lab + s.gap : 0))), keys = [...new Set(S.flatMap((s) => (s ? Object.keys(s.by) : [])))];
+  return `<section class="card tw-wk"><h3>Your week</h3><div class="tw-cols">${D.map((d, i) => { const s = S[i]; const segs = s ? [...keys.filter((k) => s.by[k]).map((k) => [k, s.by[k]]), ...(s.gap ? [['gap', s.gap]] : [])] : [];
+    return `<button type="button" class="tw-col${d === t ? ' on' : ''}" data-twday="${d}"><span class="tw-stack">${segs.map(([k, m]) => `<i style="height:${(m / max * 100).toFixed(1)}%;background:${tw_c(k)}"></i>`).join('')}</span><small>${new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'narrow' })}</small></button>`; }).join('')}</div>
+    <div class="dy-legend">${keys.map((k) => `<span><i style="background:${tw_c(k)}"></i>${esc(tw_l(k))}</span>`).join('')}<span><i style="background:${tw_c('gap')}"></i>Not named</span></div></section>`; }
+HUB.tw = (el) => { const today = todayIso(), t = tw_day && tw_day <= today ? tw_day : today, S = tw_sum(t), cats = Object.entries(S.by).sort((a, b) => b[1] - a[1]), tot = S.lab + S.gap || 1;
+  const label = t === today ? 'Today' : t === shiftIso(today, -1) ? 'Yesterday' : fmtD(t);
+  el.innerHTML = `<div class="tw-nav"><button type="button" class="ql-b" data-twday="${shiftIso(t, -1)}" aria-label="Day before">‹</button><b>${esc(label)}</b><button type="button" class="ql-b" data-twday="${shiftIso(t, 1)}" aria-label="Next day"${t >= today ? ' disabled' : ''}>›</button></div>
+  ${S.end <= S.W ? `<section class="card"><p class="small muted">Your day starts at ${esc(dy_hm(S.W))}. Blocks fill in as it goes.</p></section>` : `<section class="card tw-top">${tw_ring(S)}<div class="tw-cats">${cats.map(([k, m]) => `<div class="tw-cat" style="--c:${tw_c(k)}"><span><i></i>${esc(tw_l(k))}</span><b>${dy_dur(m)}</b><em><i style="width:${(m / tot * 100).toFixed(1)}%"></i></em></div>`).join('')}${S.gap ? `<div class="tw-cat" style="--c:${tw_c('gap')}"><span><i></i>Not named yet</span><b class="${S.gap > 60 ? 'dy-warn' : ''}">${dy_dur(S.gap)}</b><em><i style="width:${(S.gap / tot * 100).toFixed(1)}%"></i></em></div>` : ''}${!cats.length && !S.gap ? '<p class="small muted">Nothing logged yet.</p>' : ''}</div><small class="tw-span">${esc(dy_hm(S.W))} – ${esc(dy_hm(S.end))}${t === today ? ' so far' : ''}</small></section>
+  <section class="card"><div class="dy-h"><h3>Timeline</h3>${S.gaps.length ? `<small>${S.gaps.length} gap${S.gaps.length > 1 ? 's' : ''} to name</small>` : '<small class="dy-ok">All named</small>'}</div><div class="tw-list">${tw_rows(S, t)}</div></section>`}
+  ${tw_week(t)}`; };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-twday]'); if (!b || b.disabled) return; tw_day = b.dataset.twday; refresh(); });
+SUBS.hub.push(['tw', 'Where my time went']); H3_I.tw = APIC.calendar || APIC.plan || APIC.home; HAPP_LBL.tw = 'Where my time went';
+hubSafe(() => { const g = HubApps.get('gplan'); if (g && !g.pages.includes('tw')) { g.pages.push('tw'); g.tabs.splice(1, 0, 'tw'); } const P = HubApps.get('plan'); if (P) P.__pages = [...new Set([...(P.__pages || []), 'tw'])];
+  GR_TREE.gplan = [{ id: 'tw', n: 'Where my time went', ic: 'calendar', c: '#22c3ee', k: ['tw'], s: () => { const S = tw_sum(todayIso()); return S.end <= S.W ? 'Your day hasn’t started' : `${dy_dur(S.lab)} named · ${dy_dur(S.gap)} open`; } }, ...(GR_TREE.gplan || []).filter((n) => n.id !== 'tw')]; hubSyncApps(); });
+// the Home time card links to the full view
+{ const _t = dy_timeline; dy_timeline = function (...a) { const h = _t(...a), i = h.lastIndexOf('</section>'); return i < 0 ? h : h.slice(0, i) + '<button type="button" class="linkish tw-link" data-h3go="tw">See where my time went →</button>' + h.slice(i); }; }
 
 // ---- main.js ----
 // ===================== boot =====================
