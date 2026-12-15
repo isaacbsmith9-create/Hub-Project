@@ -4379,6 +4379,11 @@ html.h3 #view-hub .cm-tools > .btn.cm-send, .cm-tools > .btn.cm-send { margin-le
 .h3 .tn-tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
 .h3 .tn-tile small { font-size: 12px; color: var(--muted); margin: 0 !important; } .h3 .tn-tile b { font-size: 15px; font-weight: 600; line-height: 1.3; } .h3 .tn-tile em { font-style: normal; font-size: 12px; color: var(--c); font-weight: 700; }
 .h3 .tn-tile.task { background: rgba(255,177,92,.07); border-style: dashed; border-color: rgba(255,177,92,.3); }
+/* ===== hub101: Talk back bar ===== */
+.h3 .jv-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 8px 10px; border-radius: 14px; background: rgba(108,124,255,.1); border: 1px solid rgba(108,124,255,.28); }
+.h3 .jv-sw { display: inline-flex !important; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; width: auto !important; margin: 0 !important; } .h3 .jv-sw input { position: absolute; opacity: 0; width: 1px !important; height: 1px !important; }
+.h3 .jv-sw span { position: relative; width: 40px; height: 24px; border-radius: 99px; background: rgba(255,255,255,.18); transition: background .2s; flex: none; } .h3 .jv-sw span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; } .h3 .jv-sw input:checked + span { background: #6c7cff; } .h3 .jv-sw input:checked + span::after { transform: translateX(16px); }
+.h3 #view-hub .jv-bar select, .h3 .jv-bar select { width: auto !important; flex: 1 1 140px; min-width: 0; max-width: 240px; height: 36px; font-size: 13px; } .h3 .jv-bar .ql-b { height: 36px; padding: 0 12px; font-size: 13px; }
 
 </style>
 <div class="wrap">
@@ -24703,6 +24708,29 @@ function fa_log(name) { const e = fa_list().find((x) => String(x.name).toLowerCa
 function fa_row() { const L = fa_list(); if (!L.length) return ''; return `<div class="fa"><small>Eat again</small><div class="fa-c">${L.map((e) => `<button type="button" class="ql-b" data-faname="${esc(String(e.name).toLowerCase())}">${esc(String(e.name).replace(/,.*$/, '').slice(0, 26))} <em>${Math.round((+e.calories || 0) * (+e.servings || 1))}</em></button>`).join('')}</div></div>`; }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-sbbed]')) return sb_bed(); if (e.target.closest('[data-sbup]')) return sb_up(); const f = e.target.closest('[data-faname]'); if (f) fa_log(f.dataset.faname); });
 hubSafe(() => { const _q = ql_card; ql_card = function (...a) { const h = _q(...a), add = hubSafe(sb_row, '') + hubSafe(fa_row, ''); if (!add) return h; const i = h.lastIndexOf('</section>'); return i < 0 ? h + add : h.slice(0, i) + add + h.slice(i); }; });
+
+// ---- hub101.js ----
+// ===== hub101: JARVIS TALKS BACK everywhere — a real voice (British male first, like the films), the JARVIS chat and the Command Inbox read replies aloud, one switch for all =====
+// Uses the device's own speech (speechSynthesis): free, offline, nothing sent anywhere. The switch is the same "Talk back" the voice panel has (hub-voice.talk).
+const JV_PREF = [/Google UK English Male/i, /\bDaniel\b/i, /\bArthur\b/i, /\bOliver\b/i, /en-GB.*male/i, /Google UK English/i, /Google US English/i, /\bSamantha\b/i, /\bAlex\b/i];
+const jv_voices = () => { try { return (speechSynthesis.getVoices() || []).filter((v) => /^en/i.test(v.lang)); } catch { return []; } };
+function jv_voice() { const V = jv_voices(), want = hubSafe(() => vjDoc().voice, ''); if (want) { const v = V.find((x) => x.name === want); if (v) return v; } for (const re of JV_PREF) { const v = V.find((x) => re.test(x.name) || re.test(x.name + ' ' + x.lang)); if (v) return v; } return V[0] || null; }
+hubSafe(() => { const sp = speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.speak = (u) => { try { if (!u.voice) { const v = jv_voice(); if (v) { u.voice = v; u.lang = v.lang; } } if (u.rate === 1) u.rate = 1.03; } catch {} return sp(u); }; speechSynthesis.addEventListener?.('voiceschanged', () => hubSafe(jv_bar_redraw)); });
+const jv_clean = (t) => String(t || '').replace(/\[[^\]]*\]\([^)]*\)/g, '').replace(/[*#_`>•|]/g, '').replace(/^\s*[-•]\s+/gm, '').replace(/\s*\n+\s*/g, ' ').trim();
+function jv_talk(t) { if (!hubSafe(() => vjDoc().talk, false) || !vxCan().speak) return; const s = jv_clean(t); if (!s) return; try { speechSynthesis.cancel(); const parts = s.match(/[^.!?]+[.!?]*/g) || [s]; let buf = ''; const out = []; for (const p of parts) { if ((buf + p).length > 220) { if (buf) out.push(buf); buf = p; } else buf += p; } if (buf) out.push(buf); out.slice(0, 6).forEach((c) => { const u = new SpeechSynthesisUtterance(c.trim()); speechSynthesis.speak(u); }); } catch {} }
+// the switch + voice picker, shown above the JARVIS chat box and the Command Inbox conversation box
+function jv_bar() { const D = vjDoc(), V = jv_voices(), cur = jv_voice(); if (!vxCan().speak) return '<div class="jv-bar"><small>Read-aloud isn’t available on this device.</small></div>';
+  return `<div class="jv-bar"><label class="jv-sw"><input type="checkbox" data-jvtalk${D.talk ? ' checked' : ''}><span></span>Talk back</label>${V.length > 1 ? `<select data-jvvoice aria-label="JARVIS voice">${V.map((v) => `<option value="${esc(v.name)}"${cur && v.name === cur.name ? ' selected' : ''}>${esc(v.name.replace(/^(Microsoft|Google) /, ''))}</option>`).join('')}</select>` : ''}<button type="button" class="ql-b" data-jvtest>Test</button><button type="button" class="ql-b ghost" data-jvstop aria-label="Stop talking">Stop</button></div>`; }
+function jv_bar_place() { for (const f of document.querySelectorAll('#cch-f, form[data-cmform="chat"]')) { if (f.previousElementSibling?.classList?.contains('jv-bar')) continue; f.insertAdjacentHTML('beforebegin', jv_bar()); } }
+function jv_bar_redraw() { document.querySelectorAll('.jv-bar').forEach((b) => b.remove()); jv_bar_place(); }
+document.addEventListener('change', (e) => { if (e.target.matches?.('[data-jvtalk]')) { vjDoc().talk = e.target.checked; persist('hub-voice'); if (!e.target.checked) try { speechSynthesis.cancel(); } catch {} else jv_talk('Talk back is on.'); } if (e.target.matches?.('[data-jvvoice]')) { vjDoc().voice = e.target.value; persist('hub-voice'); jv_talk('This is how I sound now.'); } });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-jvtest]')) { const was = vjDoc().talk; vjDoc().talk = true; jv_talk('Good evening. JARVIS online. Your Hub is up to date.'); vjDoc().talk = was; } if (e.target.closest('[data-jvstop]')) try { speechSynthesis.cancel(); } catch {} });
+{ const _r = render; render = function () { _r(); hubSafe(jv_bar_place); }; }
+// the JARVIS chat speaks its answer
+{ const _a = cchAsk; cchAsk = async function (...a) { const n = (cchDoc().msgs || []).length; await _a(...a); const L = cchDoc().msgs || [], m = L[L.length - 1]; if (L.length > n && m?.r === 'c') jv_talk(m.t); }; }
+// the Command Inbox conversation speaks JARVIS's reply and Directors' replies
+hubSafe(() => { const _p = cm_process; cm_process = async function (id) { const D = cmDoc(), n = D.conv.length; await _p(id); const L = cmDoc().conv.slice(n).filter((m) => m.r === 'j'); if (L.length) jv_talk(L.map((m) => m.t).join(' ')); };
+  const _c = cm_consult; cm_consult = async function (...a) { const D = cmDoc(), n = D.conv.length; await _c(...a); const L = cmDoc().conv.slice(n).filter((m) => m.r === 'd'); if (L.length) jv_talk(L.map((m) => `${m.who} says: ${m.t}`).join(' ')); }; });
 
 // ---- main.js ----
 // ===================== boot =====================
