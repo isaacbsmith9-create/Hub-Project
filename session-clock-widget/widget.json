@@ -1,1 +1,31 @@
-{"skill": "c088a724.1ef3aadd", "harness": "1.1", "name": "Break Camp", "prompt": "Session clock for my basketball break after my last exam Dec 17 until Jan 6: 2-a-days, 3-a-days and a 4th light session. Show which session is next today, what's in it, a live countdown, and a Done tick on each", "look": {"level": 3, "style": "Practice plan", "idea": "Which session is next, and how many are done", "hero": "Next session name, under its time", "archetype": "color-coded list", "palette": "deep sky blue, white ink, gold accent for the next session", "type": "default"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": "second"}, {"kind": "clock", "origin": "inferred", "every": 360}]}
+{
+ "skill": "396d34a6.e09aa03e",
+ "harness": "1.1",
+ "name": "Break Camp",
+ "prompt": "Session clock for my basketball break after my last exam Dec 17 until Jan 6: 2-a-days, 3-a-days and a 4th light session. Show which session is next today, what's in it, a live countdown, and a Done tick on each",
+ "look": {
+  "level": 4,
+  "style": "Hardwood",
+  "idea": "Next session, and the arc fills as you go",
+  "hero": "Next session name, under its time",
+  "archetype": "color-coded list",
+  "palette": "maple court, darker paint, dark brown ink, cream and orange in dark",
+  "type": "default"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": "second"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 360
+  }
+ ]
+}

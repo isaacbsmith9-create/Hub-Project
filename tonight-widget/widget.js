@@ -39,7 +39,9 @@ const planOf = (night, zone) => {   // weekend wake on Sat and Sun mornings
   return { night, lights, wind: lights - WIND * 60000, wake: at(night + 1, wake, zone) };
 };
 const P = (light, dark) => ({ light, dark });
-const S = system({ ground: P("#C0D4FE", "#152448"), well: P("#A8C4FE", "#21335E"), ink: P("#111E3B", "#ECF2FE"), gray: P("#111E3BBF", "#ECF2FEB8"), accent: P("#1B3D9C", "#ADC7FF"), muted: P("#111E3BB8", "#ECF2FE9E") });
+// Night sky: deep indigo, a gold moon, starlight ink
+const S = system({ ground: P("#1B1C48", "#0D0E22"), well: P("#2A2C66", "#1A1B3E"), ink: "#F2EEFF", gray: "#F2EEFFC2", accent: "#FFD36B", muted: "#F2EEFF99" });
+const MOON = (font) => Icon("moon-stars", { font, style: "fill", color: "#FFD36B", label: "Night" });
 const { t, second, pair, round, quiet } = S, LEFT = { maxWidth: "infinity", frameAlign: "leading" }, AGAIN = "arrow-counter-clockwise";
 
 widget = {
@@ -74,7 +76,7 @@ widget = {
 
     if (f === "small") {
       const key = { height: 40, spacing: 6, padding: { leading: 12, trailing: 12 }, background: S.well, cornerRadius: 16, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } };
-      return VStack(root, ZStack({ align: "topTrailing" }, VStack({ align: "leading", spacing: 2, ...LEFT }, second("Lights out", 13), t(after ? "Sleep" : clock(p.lights), 28, "bold", { accentable: true, minScale: 0.8, ...LEFT })),
+      return VStack(root, ZStack({ align: "topTrailing" }, VStack({ align: "leading", spacing: 2, ...LEFT }, HStack({ spacing: 6 }, second("Lights out", 13), MOON(17)), t(after ? "Sleep" : clock(p.lights), 28, "bold", { accentable: true, minScale: 0.8, ...LEFT })),
           done.length ? round(AGAIN, "Reset", "reset", {}, { frameAlign: "topTrailing" }) : null),
         after ? second(sub, 13) : HStack({ spacing: 4 }, second("in", 13, { fixedSize: true }), Text({ date: p.lights, style: "timer" }, { font: 13, monospacedDigit: true, color: S.gray, lineLimit: 1 })), Spacer({ minLength: 6 }),
         next ? tick(next[0], key, t(next[0], 13, "semibold", LEFT))
@@ -91,15 +93,15 @@ widget = {
       return ZStack({ ...root, fullBleed: true, padding: 0, align: "topLeading" },
         HStack({ spacing: 0, ...FULL },
           VStack({ align: "leading", spacing: 4, width: w, maxHeight: "infinity", padding: { leading: 20, trailing: 16, vertical: 20 }, background: S.well },
-            second("Lights out", 15), t(after ? "Sleep" : clock(p.lights), 28, "bold", { accentable: true, minScale: 0.8, ...LEFT }), Spacer({ minLength: 0 }),
+            HStack({ spacing: 6, maxWidth: "infinity" }, second("Lights out", 15), Spacer({ minLength: 0 }), MOON(17)), t(after ? "Sleep" : clock(p.lights), 28, "bold", { accentable: true, minScale: 0.8, ...LEFT }), Spacer({ minLength: 0 }),
             after ? second(sub, 13) : HStack({ spacing: 4 }, second("in", 13, { fixedSize: true }), Text({ date: p.lights, style: "timer" }, { font: 13, monospacedDigit: true, color: S.gray, lineLimit: 1 }))),
           VStack({ align: "leading", spacing: 0, ...FULL, padding: { leading: 16, trailing: 16, vertical: 13 } }, list(13, 34))));
     }
     const band = (h) => VStack({ align: "leading", spacing: 4, maxWidth: "infinity", height: h, padding: { horizontal: 20, top: 20, bottom: 16 }, background: S.well },
-      HStack({ spacing: 8, maxWidth: "infinity" }, second(label, 15), Spacer({ minLength: 0 }), after ? null : t(clock(p.lights), 15, "semibold")), big(48, { minScale: 0.7, ...LEFT }), Spacer({ minLength: 0 }),
-      HStack({ spacing: 8, height: 32 }, second(after ? sub : "Wind-down " + clock(p.wind), 15), Spacer({ minLength: 0 }), done.length ? quiet("Reset", "reset", {}, { font: 13, icon: AGAIN, margin: { trailing: -4 } }) : second(left, 15)));
+      HStack({ spacing: 8, maxWidth: "infinity" }, second(label, 15), Spacer({ minLength: 0 })), HStack({ spacing: 8, maxWidth: "infinity" }, big(48, { minScale: 0.7, ...LEFT }), MOON(40)), Spacer({ minLength: 0 }),
+      HStack({ spacing: 8, height: 32 }, t(after ? sub : done.length ? clock(p.lights) : clock(p.lights) + " · wind-down " + clock(p.wind), 15, "semibold", { minScale: 0.9 }), Spacer({ minLength: 0 }), done.length ? quiet("Reset", "reset", {}, { font: 13, icon: AGAIN, margin: { trailing: -4 } }) : null));
     const rows = (h) => VStack({ spacing: 0, padding: { horizontal: 20 } }, list(15, h));
-    if (f === "large") return VStack({ ...root, fullBleed: true, padding: 0, spacing: 8 }, band(140), rows(48), Spacer({ minLength: 0 }));
+    if (f === "large") return VStack({ ...root, fullBleed: true, padding: 0, spacing: 8 }, band(146), rows(48), Spacer({ minLength: 0 }));
 
     // extraLarge: the week of lights-out times, and which nights the wind-down was done
     const week = Array.from({ length: 7 }, (_, i) => night - 6 + i).map(n => ({ n, p: planOf(n, zone), d: ((ctx.state.log ?? {})[String(n)] ?? []).length }));
@@ -107,7 +109,7 @@ widget = {
       t(sayDay(n, ctx.locale, { weekday: "narrow" }), 13, "semibold", { color: n === night ? S.accent : S.gray }),
       ZStack({ align: "bottom", width: 14, height: 44 }, Capsule({ fill: { color: S.ink, opacity: 0.15 }, width: 14, height: 44 }), Capsule({ fill: n === night || d ? S.accent : { color: S.ink, opacity: 0.25 }, width: 14, height: Math.max(14, d / ITEMS.length * 44) })),
       t(clock(q.lights).replace(/\s?[AP]M$/i, ""), 13, "regular", { color: S.muted, minScale: 0.9 }));
-    return VStack({ ...root, fullBleed: true, padding: 0, spacing: 8 }, band(140), rows(48), Spacer({ minLength: 8 }),
+    return VStack({ ...root, fullBleed: true, padding: 0, spacing: 8 }, band(146), rows(48), Spacer({ minLength: 8 }),
       VStack({ align: "leading", spacing: 10, padding: { horizontal: 20, bottom: 20 } }, t("Wind-down this week", 15, "semibold"),
         HStack({ spacing: 0, maxWidth: "infinity" }, week.map(col))));
   },

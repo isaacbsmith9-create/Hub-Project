@@ -39,8 +39,15 @@ const offsetAt = (ms, zone) => { const p = {}; for (const { type, value } of for
 const at = (day, minutes, zone) => { const guess = day * DAY + minutes * 60000; return guess - offsetAt(guess - offsetAt(guess, zone), zone); };
 
 const P = (light, dark) => ({ light, dark });
-const Z = system({ ground: P("#045A7E", "#003A54"), well: P("#014867", "#012A3E"), ink: P("#FFFFFF", "#FFFFFF"), gray: P("#FFFFFFC7", "#FFFFFFB8"), accent: P("#FED48C", "#FED48C"), muted: P("#FFFFFFBF", "#FFFFFF9E") });
-const { t, second, pair, quiet, round } = Z, LEFT = { maxWidth: "infinity", frameAlign: "leading" }, NAVY = P("#023247", "#012231");
+// Hardwood: maple floor, the paint a shade darker, the 3-point arc fills as sessions get done
+const Z = system({ ground: P("#C98A4B", "#3A2414"), well: P("#B4773A", "#4E311C"), ink: P("#1C1009", "#FFF3E2"), gray: P("#1C1009C7", "#FFF3E2BF"), accent: P("#1C1009", "#FF9A4D"), muted: P("#1C1009A8", "#FFF3E2A0") });
+const { t, second, pair, quiet, round } = Z, LEFT = { maxWidth: "infinity", frameAlign: "leading" }, NAVY = P("#FFF3E2", "#2A170A");
+// the 3-point arc: a track, and the part done in the ink, from the left corner over the top
+const ARC = [["A", 0.5, 1, 0.94, 180, 360]];
+const arc = (w, frac, label) => ZStack({ width: w, height: w / 2, label },
+  Path({ d: ARC, stroke: { color: P("#1C1009", "#FFF3E2"), opacity: 0.2 }, lineWidth: Math.max(4, w / 14), lineCap: "round", width: w, height: w / 2 }),
+  frac > 0 ? Path({ d: ARC, stroke: Z.accent, lineWidth: Math.max(4, w / 14), lineCap: "round", trim: [0, Math.min(1, frac)], width: w, height: w / 2 }) : null);
+const ARC_L = ["No sessions done yet", "1 session done", "2 sessions done", "3 sessions done", "4 sessions done"];
 const first = dayAt(...CAMP);
 const dayNow = (now, zone) => dayOf(now - TURN * 3600000, zone);
 
@@ -79,6 +86,7 @@ widget = {
     const status = (font, o = {}) => live ? timer(font) : second(line, font, { minScale: 0.85, ...o });
     const ring = (id, size) => Icon(on(id) ? "check-circle" : "circle", { style: on(id) ? "fill" : "regular", label: (on(id) ? "Done, " : "Not done, ") + S[id].name, font: size, color: on(id) ? Z.accent : Z.gray });
     const chip = (id, font, w) => t(clock(S[id].at).replace(/\s?[AP]M$/i, ""), font, "bold", { color: id === next ? NAVY : Z.ink, background: id === next ? Z.accent : Z.well, cornerRadius: 8, width: w, height: font > 13 ? 32 : 26, textAlign: "center", monospacedDigit: true });
+    const arcN = ids.length || (ahead ? planFor(ahead.d - first).length : 0), frac = ids.length ? done.length / ids.length : 0, nDone = ids.length ? done.length : 0;
     const root = { ...Z.root, align: "leading", spacing: 0 };
     const sub = inCamp ? sayDay(today, ctx.locale, { weekday: "short", month: "short", day: "numeric" }) + " · " + kindOf(ids, i) : "Dec 17 to Jan 5";
 
@@ -86,7 +94,8 @@ widget = {
       const btn = next ? Button({ action: "toggle", args: { id: next } }, HStack({ height: 40, spacing: 6, padding: { leading: 12, trailing: 16 }, background: Z.accent, clip: "capsule", maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, Icon("check", { font: 17, weight: "bold", color: NAVY }), t("Done", 15, "semibold", { color: NAVY, ...LEFT })))
         : done.length ? Button({ action: "toggle", args: { id: done.at(-1) } }, HStack({ height: 40, spacing: 6, padding: { leading: 12, trailing: 16 }, background: Z.well, clip: "capsule", maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, Icon("arrow-bend-up-left", { font: 17, color: Z.ink }), t("Undo", 15, "semibold", LEFT)))
         : null;
-      return VStack(root, second(label, 13, { minScale: 0.85 }), t(title, 28, "bold", { accentable: true, minScale: 0.7, ...LEFT }), Spacer({ minLength: 6 }), live ? timer(13) : second(inCamp && ids.length ? done.length + " of " + ids.length + " done" : line, 13, { minScale: 0.85 }), btn ? Spacer({ minLength: 8, maxHeight: 8 }) : null, btn);
+      return VStack(root, second(label.replace("Break camp starts", "Camp starts").replace("Now · until", "Until"), 15, { minScale: 0.87, ...LEFT }), t(title, 20, "bold", { accentable: true, minScale: 0.8, ...LEFT }), Spacer({ minLength: 4 }),
+        HStack({ spacing: 8, align: "bottom" }, arcN ? arc(40, frac, ARC_L[nDone]) : null, live ? timer(13) : second(inCamp && ids.length ? done.length + " of " + ids.length + " done" : i < 0 ? "Lift 12:30" : arcN ? "0 of " + arcN : line, 13, { minScale: 0.85 })), btn ? Spacer({ minLength: 8, maxHeight: 8 }) : null, btn);
     }
     const later = !ids.length && ahead, list = ids.length ? ids : later ? planFor(ahead.d - first) : [];
     const row = (id, h, font) => { const inner = HStack({ spacing: font > 13 ? 12 : 8, height: h, maxWidth: "infinity" }, chip(id, font, font > 13 ? 58 : 44),
@@ -98,11 +107,12 @@ widget = {
       const w = Math.round(ctx.width * 0.46);
       return ZStack({ ...root, fullBleed: true, padding: 0, align: "topLeading" }, HStack({ spacing: 0, ...FULL },
         VStack({ align: "leading", spacing: 4, width: w, maxHeight: "infinity", padding: { leading: 20, trailing: 16, vertical: 20 }, background: Z.well },
-          second(label, 15, { minScale: 0.8 }), t(title, 28, "bold", { accentable: true, minScale: 0.7, ...LEFT }), Spacer({ minLength: 0 }), live ? timer(13) : second(inCamp && ids.length ? done.length + " of " + ids.length + " done" : i < 0 ? "Exam until 9:25 AM" : later ? "Next: " + sayDay(ahead.d, ctx.locale, { weekday: "short", month: "short", day: "numeric" }) : "", 13)),
+          second(label, 15, { minScale: 0.8 }), t(title, 28, "bold", { accentable: true, minScale: 0.7, ...LEFT }), Spacer({ minLength: 0 }), arcN ? HStack({ spacing: 8, align: "bottom" }, arc(44, frac, ARC_L[nDone]), second(nDone + " of " + arcN, 13)) : null, live ? timer(13) : second(inCamp && ids.length ? "" : i < 0 ? "Exam until 9:25 AM" : later ? "Next: " + sayDay(ahead.d, ctx.locale, { weekday: "short", month: "short", day: "numeric" }) : "", 13)),
         VStack({ align: "leading", spacing: 0, ...FULL, padding: { leading: 14, trailing: 14, vertical: 13 } }, list.length ? List({ id: "today", spacing: 0 }, list.map(id => row(id, 34, 13))) : empty())));
     }
-    const band = VStack({ align: "leading", spacing: 4, maxWidth: "infinity", height: 130, padding: { horizontal: 20, top: 20, bottom: 14 }, background: Z.well },
-      second(label, 15), t(title, 34, "bold", { accentable: true, minScale: 0.7, ...LEFT }), Spacer({ minLength: 0 }), HStack({ spacing: 8, maxWidth: "infinity" }, status(15), Spacer({ minLength: 0 }), second(inCamp && ids.length ? done.length + " of " + ids.length + " done" : "", 15, { fixedSize: true })));
+    const band = HStack({ spacing: 12, align: "bottom", maxWidth: "infinity", height: 130, padding: { horizontal: 20, top: 20, bottom: 14 }, background: Z.well },
+      VStack({ align: "leading", spacing: 4, maxWidth: "infinity", maxHeight: "infinity" }, second(label, 15), t(title, 34, "bold", { accentable: true, minScale: 0.7, ...LEFT }), Spacer({ minLength: 0 }), status(15)),
+      arcN ? VStack({ spacing: 2 }, arc(96, frac, ARC_L[nDone]), t(nDone + " of " + arcN, 15, "bold", { monospacedDigit: true })) : Icon(inCamp ? "bed" : "basketball", { font: 48, style: "duotone", color: Z.ink, fill: Z.ground, label: inCamp ? "Rest" : "Basketball" }));
     const head = t(later ? sayDay(ahead.d, ctx.locale) + " · " + kindOf(list, ahead.d - first) : sub, 15, "semibold", { padding: { horizontal: 20 }, height: 24 });
     const rh = Math.max(44, Math.min(60, Math.floor(176 / Math.max(1, list.length))));
     const rows = VStack({ spacing: 0, padding: { horizontal: 20 } }, list.length ? list.map(id => row(id, rh, 15)) : [empty()]);
@@ -113,7 +123,7 @@ widget = {
     return VStack({ ...root, fullBleed: true, padding: 0, spacing: 8 }, band, head, rows, Spacer({ minLength: 8 }),
       VStack({ align: "leading", spacing: 10, padding: { horizontal: 20, bottom: 20 } },
         HStack({ maxWidth: "infinity" }, t("Break camp", 15, "semibold"), Spacer({ minLength: 0 }), second(left > 0 ? count(left, "day") + " to Jan 6" : "Season is on", 15)),
-        Dots({ data: days, columns: 10, gap: 0.3, color: Z.accent, empty: { color: "#FFFFFF", opacity: 0.15 }, today: inCamp ? i : undefined, width: ctx.width - 40, height: Math.round((ctx.width - 40) / 10 * 2), label: "Camp days, filled by sessions done" }),
+        Dots({ data: days, columns: 10, gap: 0.3, color: Z.accent, empty: { color: P("#1C1009", "#FFF3E2"), opacity: 0.15 }, today: inCamp ? i : undefined, width: ctx.width - 40, height: Math.round((ctx.width - 40) / 10 * 2), label: "Camp days, filled by sessions done" }),
         HStack({ maxWidth: "infinity" }, second("Dec 17", 13), Spacer({ minLength: 0 }), second("Jan 5", 13))));
   },
 };

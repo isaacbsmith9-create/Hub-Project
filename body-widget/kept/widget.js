@@ -63,11 +63,11 @@ widget = {
         LAMPS.map(([, c], i) => Circle({ fill: i === lamp ? c : { color: c, opacity: 0.22 }, width: d, height: d }))); };
     const tone = lamp < 0 ? Z.ink : LAMPS[lamp][1];
     const fed = fresh ? s : {};
-    const STATS = [["Calories", fed.kcal, fed.kcalGoal, ""], ["Protein", fed.protein, fed.proteinGoal, " g"], ["Water", fed.water, fed.waterGoal, " oz"]];
+    const STATS = [["Calories", fed.kcal, fed.kcalGoal, "", "#FF9F43"], ["Protein", fed.protein, fed.proteinGoal, " g", "#FF6B8B"], ["Water", fed.water, fed.waterGoal, " oz", "#4DA3FF"]];
     const value = ([, v, g, u]) => fmt(v, ctx.locale) + (g ? " / " + fmt(g, ctx.locale) : "") + u;
-    const bar = (v, g, w) => ZStack({ align: "leading", width: w, height: 6 }, Capsule({ fill: { color: "#FFFFFF", opacity: 0.15 }, width: w, height: 6 }),
-      v > 0 && g > 0 ? Capsule({ fill: Z.ink, width: Math.max(6, Math.min(1, v / g) * w), height: 6 }) : null);
-    const stat = (r, font, w, short) => VStack({ align: "leading", spacing: 6, maxWidth: "infinity" }, HStack({ spacing: 8, maxWidth: "infinity" }, second(r[0], font, { fixedSize: true }), Spacer({ minLength: 0 }), t(short ? fmt(r[1], ctx.locale) + r[3] : value(r), font, "semibold", { monospacedDigit: true, fixedSize: true })), bar(r[1], r[2], w));
+    const bar = (v, g, w, c = Z.ink) => ZStack({ align: "leading", width: w, height: 6 }, Capsule({ fill: { color: "#FFFFFF", opacity: 0.15 }, width: w, height: 6 }),
+      v > 0 && g > 0 ? Capsule({ fill: c, width: Math.max(6, Math.min(1, v / g) * w), height: 6 }) : null);
+    const stat = (r, font, w, short) => VStack({ align: "leading", spacing: 6, maxWidth: "infinity" }, HStack({ spacing: 8, maxWidth: "infinity" }, second(r[0], font, { fixedSize: true }), Spacer({ minLength: 0 }), t(short ? fmt(r[1], ctx.locale) + r[3] : value(r), font, "semibold", { monospacedDigit: true, fixedSize: true })), bar(r[1], r[2], w, r[4]));
     const old = s.at && ctx.now - s.at > 2 * 600 * 60000;
     const when = !s.at ? "" : old ? "from " + sayDay(dayOf(s.at, ctx.timeZone), ctx.locale, { weekday: "short" }) : formatOf(ctx.locale, { hour: "numeric", minute: "2-digit", timeZone: ctx.timeZone }).format(new Date(s.at));
     const meta = (font, lead = "Body") => second(f === "small" || f === "medium" ? (when ? when.replace(/^from/, "From") : lead) : lead + (when ? " · " + when : ""), font);
