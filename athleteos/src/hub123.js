@@ -118,14 +118,34 @@ function g27Render(el) {
     <div class="g27-acts"><button type="button" class="g27-btn pri" data-g27new="1">＋ Add goal</button>${G27.iv ? '' : `<button type="button" class="g27-btn" data-g27iv="1" ${aiNow ? '' : 'title="Needs Claude"'}>Interview me with Claude</button>`}</div>
     ${G27.iv ? g27Iv() : ''}
     ${G27.adding ? g27Form(null, 'basketball') : ''}
+    ${g27Checkin(D)}
     ${areaHtml}
     ${D.goals.length ? '' : `<p class="g27-note">No goals yet. ${aiNow ? 'Use the interview, or add one by hand.' : 'Add one by hand. The Claude interview needs Claude.'}</p>`}
   </div>`;
   g27Bind(el);
 }
 
+// Weekly check-in (about 10 minutes): what got in the way, which one habit to change, one small win. Saved with the date.
+function g27Checkin(D) {
+  const C = D.checkins || [];
+  const last = C.slice(-3).reverse().map((c) => `<li class="g27-note"><b>${esc(c.week)}</b> · Stuck: ${esc(c.stuck || '—')} · Change: ${esc(c.change || '—')} · Win: ${esc(c.win || '—')}</li>`).join('');
+  return `<section class="g27-form" aria-label="Weekly check-in"><b>Weekly check-in</b>
+    <p class="g27-note">About 10 minutes, once a week. Pick a fixed time (Sunday evening works for most people).</p>
+    <label>What got in the way this week?<textarea data-g27c="stuck" maxlength="300"></textarea></label>
+    <label>Which one habit will you change?<textarea data-g27c="change" maxlength="300"></textarea></label>
+    <label>One small win<textarea data-g27c="win" maxlength="300"></textarea></label>
+    <div class="g27-row"><button type="button" class="g27-btn pri" data-g27checkin="1">Save check-in</button></div>
+    ${last ? `<ul class="g27-steps" style="list-style:none;padding:0;margin:0">${last}</ul>` : '<p class="g27-note">No check-ins yet.</p>'}</section>`;
+}
+
 function g27Bind(el) {
   const D = g27Doc();
+  el.querySelectorAll('[data-g27checkin]').forEach((b) => b.onclick = () => {
+    const v = (k) => (el.querySelector(`[data-g27c="${k}"]`)?.value || '').trim();
+    if (!v('stuck') && !v('change') && !v('win')) return;
+    D.checkins = [...(D.checkins || []), { at: Date.now(), week: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), stuck: v('stuck').slice(0, 300), change: v('change').slice(0, 300), win: v('win').slice(0, 300) }].slice(-60);
+    g27Save(); g27Render(el);
+  });
   el.querySelectorAll('[data-g27new]').forEach((b) => b.onclick = () => { G27.adding = true; G27.edit = null; g27Render(el); });
   el.querySelectorAll('[data-g27iv]').forEach((b) => b.onclick = () => { if (!hubSafe(() => !!ai, false)) { G27.iv = { step: 0, a: [], err: 'Claude is not available in this view, so the interview is off. Add goals with + Add goal.' }; } else G27.iv = { step: 0, a: [] }; g27Render(el); });
   el.querySelectorAll('[data-g27cancel]').forEach((b) => b.onclick = () => { G27.adding = false; G27.edit = null; g27Render(el); });

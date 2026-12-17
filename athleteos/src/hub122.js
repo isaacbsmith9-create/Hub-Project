@@ -2,6 +2,8 @@
 // Everything else (every tab and every card the Hub had) is behind "All tools", which shows the previous home unchanged.
 // Modes come from start times the person can edit (doc hub-flow). Only real data is shown; empty states say what is missing.
 const F27 = { mode: null, all: false, edit: false };
+const F27_DEV_KEY = 'hub-device';
+const f27Device = () => { try { const v = localStorage.getItem(F27_DEV_KEY); if (v === 'phone' || v === 'computer') return v; } catch {} return matchMedia('(pointer: coarse)').matches ? 'phone' : 'computer'; };
 const F27_MODES = [['morning', 'Morning', '6:30 AM'], ['school', 'School', '8:00 AM'], ['training', 'Training', '3:30 PM'], ['evening', 'Evening', '7:00 PM'], ['winddown', 'Wind down', '9:30 PM']];
 const f27Cfg = () => { const d = doc('hub-flow') || (cache['hub-flow'] = { v: 1, starts: {}, links: {} }); d.starts = d.starts || {}; d.links = d.links || {}; return d; };
 const f27Start = (id) => { const s = f27Cfg().starts[id]; const def = { morning: '06:30', school: '08:00', training: '15:30', evening: '19:00', winddown: '21:30' }[id]; return s || def; };
@@ -105,6 +107,10 @@ const f27Css = () => { if (document.getElementById('f27-css')) return; const s =
 .f27-edit{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
 .f27-edit label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 .f27-edit input{font:inherit;font-size:15px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);min-width:0;width:100%}
+.f27-computer{max-width:1120px}
+.f27-computer .f27-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f27-computer .f27-apps{flex-wrap:wrap;overflow:visible}
+.f27-why{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
 .f27-allbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px}
 `; document.head.appendChild(s); };
 
@@ -113,7 +119,7 @@ const f27Head = (mode, t) => { const m = F27_MODES.find((x) => x[0] === mode) ||
   return `<header class="f27-top"><p class="f27-k">${now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</p><h1>${mode === 'winddown' ? 'Wind down' : m[1]}</h1><p>${greet}. ${m[1]} starts at ${f27Hm(f27Mins(f27Start(mode)))}</p>
   <div class="f27-chips" role="tablist" aria-label="Mode">${F27_MODES.map(([id, name]) => `<button type="button" class="f27-chip ${id === mode ? 'on' : ''}" data-f27mode="${id}" aria-selected="${id === mode}">${name}</button>`).join('')}</div></header>`; };
 
-const f27Apps = (cfg) => `<section class="f27-apps" aria-label="Apps for this mode">
+const f27Apps = (cfg) => `<p class="f27-why">MacroLens: log food · Training Center: plan practice · Week calendar: see your days · Widgets: put them on your home screen</p><section class="f27-apps" aria-label="Apps for this mode">
   ${f27Go('MacroLens', 'macrolens.html')}${f27Go('Training Center', 'btc.html')}
   ${cfg.links.spanish ? `<a class="f27-b" href="${esc(cfg.links.spanish)}" target="_top">Spanish app</a>` : f27Btn('Spanish app: add link', 'data-f27edit="1"')}${f27Btn('Week calendar', 'data-h3go="wcal"')}${f27Btn('Widgets', 'data-h3go="widget"')}</section>`;
 
@@ -128,6 +134,7 @@ function f27Bind(el) {
   el.querySelectorAll('[data-f27cancel]').forEach((b) => b.onclick = () => { F27.edit = false; HUB.home(el); });
   el.querySelectorAll('[data-f27save]').forEach((b) => b.onclick = () => { const C = f27Cfg(); el.querySelectorAll('[data-f27t]').forEach((i) => { if (i.value) C.starts[i.dataset.f27t] = i.value; }); const sp = el.querySelector('[data-f27spanish]'); C.links.spanish = sp && /^https:\/\//.test(sp.value.trim()) ? sp.value.trim() : ''; persist('hub-flow'); F27.edit = false; HUB.home(el); });
   el.querySelectorAll('[data-f27all]').forEach((b) => b.onclick = () => { F27.all = true; HUB.home(el); });
+  el.querySelectorAll('[data-f27dev]').forEach((b) => b.onclick = () => { try { localStorage.setItem(F27_DEV_KEY, b.dataset.f27dev); } catch {} HUB.home(el); });
   el.querySelectorAll('[data-f27back]').forEach((b) => b.onclick = () => { F27.all = false; HUB.home(el); });
 }
 
@@ -137,7 +144,8 @@ const f27Home = (el) => {
   const t = todayIso(), mode = F27.mode || f27ModeNow(), cfg = f27Cfg();
   const cards = (hubSafe(() => f27Mode[mode](t), []) || []).join('');
   const sunday = new Date().getDay() === 0 ? `<section class="f27-c"><h3>Sunday letter</h3><p class="f27-s">Your weekly note is ready to write.</p>${f27Btn('Write the letter', 'data-h3go="letter"')}</section>` : '';
-  el.innerHTML = `<div class="f27">${f27Head(mode, t)}${F27.edit ? f27Edit(cfg) : ''}
+  const dev = f27Device();
+  el.innerHTML = `<div class="f27 ${dev === 'computer' ? 'f27-computer' : ''}">${f27Head(mode, t)}<div class="f27-chips" aria-label="Layout"><button type="button" class="f27-chip" data-f27dev="${dev === 'phone' ? 'computer' : 'phone'}">${dev === 'phone' ? 'Switch to computer layout' : 'Switch to phone layout'}</button></div>${F27.edit ? f27Edit(cfg) : ''}
     <div class="f27-cards">${cards}${sunday}</div>
     ${f27Apps(cfg)}${f27Year(2027)}
     <div class="f27-foot"><button type="button" class="f27-b" data-f27edit="1">Edit times</button><button type="button" class="f27-b" data-f27all="1">All tools</button></div></div>`;
