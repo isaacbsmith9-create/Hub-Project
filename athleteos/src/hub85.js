@@ -1,5 +1,24 @@
 // ===== hub85: every app = Overview (most important data) + 3–4 category boxes → sub-boxes → pages; hands-free Drive mode =====
 // A node is { id, n: name, ic: icon key, k: [page ids or nodes], s: (D) => short stat }. Pages not listed fall into "More".
+// Why to tap each tile: one line that says what is inside it and what you get from it.
+const GT_WHY = {
+  rec: 'Your recovery score and what to do today',
+  train: 'Workouts you log, and the shooting numbers',
+  food: 'What you ate and what is left for the day',
+  sleep: 'Last night, and the time to go to bed tonight',
+  rplan: 'When to sleep so you wake up rested',
+  rsleep: 'Hours and quality of your sleep',
+  rstrain: 'How hard your training load has been this week',
+  rjournal: 'A short note on how you feel',
+  rtrend: 'Whether recovery is going up or down',
+  mobility: 'Short mobility routine to keep you loose',
+  energy: 'Three quick energy check-ins a day',
+  growth: 'Height, weight and other measurements over time',
+  fuelperf: 'Which foods seem to help or hurt your training',
+  big3: 'Your three must-do items this week',
+  board: 'Drag your week into shape',
+  report: 'Your grades and week in one place',
+};
 const GR_TREE = {
   gbb: [{ id: 'train', n: 'Training', ic: 'shooting', k: ['shoot', 'bdc', 'frbtc'], s: (D) => `${D.big} ${D.unit}` },
     { id: 'games', n: 'Games', ic: 'btc', k: ['gameday', 'game', 'gamelab', 'season'], s: (D) => (D.tiles[0][1] === '—' ? 'No games logged yet' : `Record ${D.tiles[0][1]}`) },
@@ -46,7 +65,7 @@ let gt_path = { g: null, path: [] };
 // Overview = hero + category boxes + next
 gr_dash = function (el, g, D) { const T = gt_tree(g.id);
   el.innerHTML = `<section class="gr-hero" style="--c:${g.color}">${gr_ring(D.pct, g.color, D.big, D.unit)}<div class="gr-hx"><small>${esc(D.kicker)}</small><h2>${esc(D.title)}</h2><p>${esc(D.line)}</p>${D.cta ? `<button type="button" class="btn gr-cta" style="background:var(--c)!important;color:#141210!important;border:0!important" data-h3go="${D.cta[1]}">${esc(D.cta[0])}</button>` : ''}</div></section>
-  <section class="gt-grid${T.length === 3 ? ' three' : ''}">${T.map((n) => { const st = hubSafe(() => n.s?.(D), '') || ''; return `<button type="button" class="gt-box" style="--c:${g.color}" data-gtgo="${g.id}|${n.id}"><span class="gt-ic">${gt_nic(n)}</span><b>${esc(n.n)}</b><small>${esc(String(st).replace(/^—\s*/, ''))}</small><em>${gt_pages(n).length} section${gt_pages(n).length > 1 ? 's' : ''} →</em></button>`; }).join('')}</section>
+  <section class="gt-grid${T.length === 3 ? ' three' : ''}">${T.map((n) => { const st = hubSafe(() => n.s?.(D), '') || ''; return `<button type="button" class="gt-box" style="--c:${g.color}" data-gtgo="${g.id}|${n.id}"><span class="gt-ic">${gt_nic(n)}</span><b>${esc(n.n)}</b><i class="gt-why">${esc(GT_WHY[n.id] || '')}</i><small>${esc(String(st).replace(/^—\s*/, ''))}</small><em>${gt_pages(n).length} section${gt_pages(n).length > 1 ? 's' : ''} →</em></button>`; }).join('')}</section>
   ${D.next ? `<button type="button" class="gr-next" style="--c:${g.color}" data-h3go="${D.next[2]}"><small>Next</small><b>${esc(D.next[0])}</b><span>${esc(D.next[1])}</span><em>→</em></button>` : ''}`; };
 // category page: breadcrumb + boxes (sub-categories or pages)
 function gt_cat(el, g) { if (gt_path.g !== g.id || !gt_find(g.id, gt_path.path)) gt_path = { g: g.id, path: [gt_tree(g.id)[0]?.id].filter(Boolean) }; const n = gt_find(g.id, gt_path.path); if (!n) return gr_dash(el, g, GR_D[g.id]());

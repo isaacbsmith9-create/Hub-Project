@@ -156,3 +156,6 @@ HUB.wcal = (el) => wcRender(el);
 SUBS.hub.push(['wcal', 'Week calendar']);
 H3_I.wcal = APIC.calendar || APIC.today;
 { const g = H3_GROUPS.find((x) => x[0] === 'Overview'); if (g && !g[1].includes('wcal')) g[1].splice(g[1].indexOf('calendar') + 1 || g[1].length, 0, 'wcal'); }
+
+// Reason line style for the sub-app tiles (hub85).
+{ const st = document.createElement('style'); st.id = 'gt-why-css'; st.textContent = '.gt-why{display:block;font-style:normal;font-size:12px;line-height:1.35;color:var(--muted);margin:2px 0 4px}'; if (!document.getElementById('gt-why-css')) document.head.appendChild(st); }
