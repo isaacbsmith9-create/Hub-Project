@@ -27489,7 +27489,7 @@ const f27Head = (mode, t) => { const m = F27_MODES.find((x) => x[0] === mode) ||
 
 const f27Apps = (cfg) => `<section class="f27-apps" aria-label="Apps for this mode">
   ${f27Go('MacroLens', 'macrolens.html')}${f27Go('Training Center', 'btc.html')}
-  ${cfg.links.spanish ? `<a class="f27-b" href="${esc(cfg.links.spanish)}" target="_top">Spanish app</a>` : f27Btn('Spanish app: add link', 'data-f27edit="1"')}${f27Btn('Widgets', 'data-h3go="widget"')}</section>`;
+  ${cfg.links.spanish ? `<a class="f27-b" href="${esc(cfg.links.spanish)}" target="_top">Spanish app</a>` : f27Btn('Spanish app: add link', 'data-f27edit="1"')}${f27Btn('Week calendar', 'data-h3go="wcal"')}${f27Btn('Widgets', 'data-h3go="widget"')}</section>`;
 
 const f27Edit = (cfg) => `<section class="f27-edit"><b>Mode start times</b>
   ${F27_MODES.map(([id, name]) => `<label>${name}<input type="time" data-f27t="${id}" value="${f27Start(id)}"></label>`).join('')}
