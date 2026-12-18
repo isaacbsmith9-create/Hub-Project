@@ -27454,7 +27454,8 @@ const f27Mode = {
 
 // ----- the Flow home -----
 const f27Css = () => { if (document.getElementById('f27-css')) return; const s = document.createElement('style'); s.id = 'f27-css'; s.textContent = `
-.f27{display:grid;gap:12px;max-width:760px;margin:0 auto;padding:4px 0 120px;color:var(--fg)}
+.f27{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:760px;margin:0 auto;padding:4px 0 120px;color:var(--fg);box-sizing:border-box}
+.f27>*{min-width:0;max-width:100%}
 .f27 *{box-sizing:border-box}
 .f27-top{display:flex;flex-direction:column;gap:6px;padding:6px 2px 0}
 .f27-k{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -27465,8 +27466,8 @@ const f27Css = () => { if (document.getElementById('f27-css')) return; const s =
 .f27-chip{flex:none}
 .f27-chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}
 .f27-chip.on{background:var(--accent-soft);color:var(--fg);border-color:var(--accent)}
-.f27-cards{display:grid;grid-template-columns:1fr;gap:8px}
-@media (min-width:600px){.f27-cards{grid-template-columns:1fr 1fr}}
+.f27-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+@media (min-width:600px){.f27-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .f27-c{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .f27-c h3{margin:0;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .f27-big{font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -27486,9 +27487,9 @@ const f27Css = () => { if (document.getElementById('f27-css')) return; const s =
 .f27-pill.on{color:var(--fg);border-color:var(--accent)}
 .f27-b{align-self:flex-start;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:12px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
 .f27-b.pri{background:var(--accent);color:#1b1708;border-color:var(--accent)}
-.f27-apps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
+.f27-apps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
 .f27-apps::-webkit-scrollbar{display:none}
-.f27-apps .f27-b{flex:none;border-radius:99px;padding:8px 14px;font-size:13px;min-height:34px}
+.f27-apps .f27-b{flex:0 1 auto;border-radius:99px;padding:8px 14px;font-size:13px;min-height:34px}
 .f27-yw{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:8px}
 .f27-yh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
 .f27-yh span{color:var(--muted);font-size:13px}
@@ -27502,6 +27503,8 @@ const f27Css = () => { if (document.getElementById('f27-css')) return; const s =
 .f27-edit input{font:inherit;font-size:15px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);min-width:0;width:100%}
 .f27-computer{max-width:1120px}
 .f27-computer .f27-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f27-c{min-width:0;overflow-wrap:anywhere}
+.f27-g52{min-width:0}
 .f27-computer .f27-apps{flex-wrap:wrap;overflow:visible}
 .f27-why{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
 .f27-allbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px}
@@ -27514,7 +27517,7 @@ const f27Head = (mode, t) => { const m = F27_MODES.find((x) => x[0] === mode) ||
 
 const f27Apps = (cfg) => `<p class="f27-why">MacroLens: log food · Training Center: plan practice · Week calendar: see your days · Widgets: put them on your home screen</p><section class="f27-apps" aria-label="Apps for this mode">
   ${f27Go('MacroLens', 'macrolens.html')}${f27Go('Training Center', 'btc.html')}
-  ${cfg.links.spanish ? `<a class="f27-b" href="${esc(cfg.links.spanish)}" target="_top">Spanish app</a>` : f27Btn('Spanish app: add link', 'data-f27edit="1"')}${f27Btn('Week calendar', 'data-h3go="wcal"')}${f27Btn('Widgets', 'data-h3go="widget"')}</section>`;
+  ${cfg.links.spanish ? `<a class="f27-b" href="${esc(cfg.links.spanish)}" target="_top">Spanish app</a>` : f27Btn('Add Spanish link', 'data-f27edit="1"')}${f27Btn('Week calendar', 'data-h3go="wcal"')}${f27Btn('Widgets', 'data-h3go="widget"')}</section>`;
 
 const f27Edit = (cfg) => `<section class="f27-edit"><b>Mode start times</b>
   ${F27_MODES.map(([id, name]) => `<label>${name}<input type="time" data-f27t="${id}" value="${f27Start(id)}"></label>`).join('')}
