@@ -27531,10 +27531,22 @@ function f27Bind(el) {
   el.querySelectorAll('[data-f27all]').forEach((b) => b.onclick = () => { F27.all = true; HUB.home(el); });
   el.querySelectorAll('[data-f27dev]').forEach((b) => b.onclick = () => { try { localStorage.setItem(F27_DEV_KEY, b.dataset.f27dev); } catch {} HUB.home(el); });
   el.querySelectorAll('[data-f27back]').forEach((b) => b.onclick = () => { F27.all = false; HUB.home(el); });
+  el.querySelectorAll('[data-f27hub]').forEach((b) => b.onclick = () => { f27SetView('hub'); HUB.home(el); });
 }
 
+const f27View = () => { try { return localStorage.getItem('hub-view') === 'flow' ? 'flow' : 'hub'; } catch { return 'hub'; } };
+const f27SetView = (v) => { try { localStorage.setItem('hub-view', v); } catch {} };
+// The bright Hub home stays the default; the flow view is one tap away.
+const f27HubTop = (el) => {
+  const n = hubSafe(() => (typeof wcEvents === 'function' ? wcEvents(todayIso()).length : 0), 0);
+  const bar = `<div class="f27-allbar" style="margin:4px 0 10px"><button type="button" class="f27-b pri" data-f27flow="1">Flow view</button><button type="button" class="f27-b" data-f27cal="1">Week calendar · ${n} today</button></div>`;
+  el.insertAdjacentHTML('afterbegin', bar);
+  el.querySelectorAll('[data-f27flow]').forEach((b) => b.onclick = () => { f27SetView('flow'); F27.all = false; HUB.home(el); });
+  el.querySelectorAll('[data-f27cal]').forEach((b) => b.onclick = () => { go('hub', 'wcal'); });
+};
 const f27Home = (el) => {
   f27Css();
+  if (f27View() === 'hub') { HUB.allTools(el); f27HubTop(el); return; }
   if (F27.all) { HUB.allTools(el); el.insertAdjacentHTML('afterbegin', `<div class="f27-allbar"><button type="button" class="f27-b pri" data-f27back="1">← Flow home</button><span class="f27-s">Every tab and card is here.</span></div>`); f27Bind(el); return; }
   const t = todayIso(), mode = F27.mode || f27ModeNow(), cfg = f27Cfg();
   const cards = (hubSafe(() => f27Mode[mode](t), []) || []).join('');
@@ -27542,6 +27554,7 @@ const f27Home = (el) => {
   const dev = f27Device();
   el.innerHTML = `<div class="f27 ${dev === 'computer' ? 'f27-computer' : ''}">${f27Head(mode, t)}<div class="f27-chips" aria-label="Layout"><button type="button" class="f27-chip" data-f27dev="${dev === 'phone' ? 'computer' : 'phone'}">${dev === 'phone' ? 'Switch to computer layout' : 'Switch to phone layout'}</button></div>${F27.edit ? f27Edit(cfg) : ''}
     <div class="f27-cards">${cards}${sunday}</div>
+    <p class="f27-why"><button type="button" class="f27-b" data-f27hub="1">Back to the Hub home</button></p>
     ${f27Apps(cfg)}${f27Year(2027)}
     <div class="f27-foot"><button type="button" class="f27-b" data-f27edit="1">Edit times</button><button type="button" class="f27-b" data-f27all="1">All tools</button></div></div>`;
   f27Bind(el);
